@@ -18,6 +18,7 @@ export const projects: Project[] = [
     art: "marks",
     body: "DropTheMark is a web application for publishing exam results while preserving student privacy. It is currently used at the Department of Mathematics and Computer Science of the University of Catania.",
     authors: "Davide Carnemolla, Mario Di Raimondo",
+    links: [{ label: "Website", href: "https://dropthemark.unict.it" }],
   },
   {
     name: "ImpliCrypt",
