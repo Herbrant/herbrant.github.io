@@ -7,7 +7,7 @@ import Skyline from "./Skyline.astro";
 import Stars from "./Stars.astro";
 ---
 
-<div class="poster" data-poster>
+<div class="poster">
   <div class="stars-in"><Stars count={46} seed={3} /></div>
   <div class="moon">
     <div class="disc">
@@ -26,41 +26,25 @@ import Stars from "./Stars.astro";
   </div>
 </div>
 
-<script>
-  // The pointer nudges the moon, the portrait and the city like ink plates slipping out of register.
-  const poster = document.querySelector<HTMLElement>("[data-poster]");
-  if (poster && matchMedia("(prefers-reduced-motion: no-preference) and (hover: hover)").matches) {
-    const set = (x: number, y: number) => {
-      poster.style.setProperty("--px", x.toFixed(3));
-      poster.style.setProperty("--py", y.toFixed(3));
-    };
-    poster.addEventListener("pointermove", (e) => {
-      const r = poster.getBoundingClientRect();
-      set((e.clientX - r.left) / r.width - 0.5, (e.clientY - r.top) / r.height - 0.5);
-    });
-    poster.addEventListener("pointerleave", () => set(0, 0));
-  }
-</script>
-
 <style>
-  .poster { --px: 0; --py: 0; position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 28px; background: var(--blue); animation: unroll 1.1s cubic-bezier(0.76, 0, 0.24, 1) 0.1s backwards; }
+  .poster { position: relative; aspect-ratio: 4 / 5; overflow: hidden; border-radius: 28px; background: var(--blue); animation: unroll 1.1s cubic-bezier(0.76, 0, 0.24, 1) 0.1s backwards; }
   @keyframes unroll { from { clip-path: inset(100% 0 0 0 round 28px); } to { clip-path: inset(0 round 28px); } }
   .stars-in { animation: fade 1.6s 1.5s backwards; }
   @keyframes fade { from { opacity: 0; } }
 
   .moon { position: absolute; top: 9%; left: 17%; width: 66%; aspect-ratio: 1; animation: moonrise 1.6s var(--ease) 0.5s backwards; }
   @keyframes moonrise { from { opacity: 0; transform: translateY(120px); } }
-  .disc, .portrait { position: absolute; border-radius: 50%; transition: transform 0.5s var(--ease); }
-  .disc { inset: 0; background: var(--orange); transform: translate(calc(-6% + var(--px) * 26px), calc(6% + var(--py) * 20px)); }
+  .disc, .portrait { position: absolute; border-radius: 50%; }
+  .disc { inset: 0; background: var(--orange); transform: translate(-6%, 6%); }
   .halftone { position: absolute; inset: 0; border-radius: 50%; color: color-mix(in srgb, var(--night) 35%, transparent); }
   /* Two-ink portrait: greyscale multiplied on paper, with the blacks lifted to ink blue. */
-  .portrait { inset: 2% 0 2% 4%; overflow: hidden; isolation: isolate; background: var(--paper); transform: translate(calc(3% + var(--px) * -14px), calc(-2% + var(--py) * -10px)); }
+  .portrait { inset: 2% 0 2% 4%; overflow: hidden; isolation: isolate; background: var(--paper); transform: translate(3%, -2%); }
   .portrait :global(img) { position: absolute; width: 162%; max-width: none; height: auto; left: -27%; top: -36%; filter: grayscale(1) contrast(1.15) brightness(1.08); mix-blend-mode: multiply; }
   .portrait::after { content: ""; position: absolute; inset: 0; background: var(--ink); mix-blend-mode: lighten; }
 
-  .city { position: absolute; bottom: 0; left: 50%; width: 170%; aspect-ratio: 1200 / 360; transform: translateX(calc(-54% + var(--px) * -14px)); transition: transform 0.5s var(--ease); }
+  .city { position: absolute; bottom: 0; left: 50%; width: 170%; aspect-ratio: 1200 / 360; transform: translateX(-54%); }
   .bubble { position: absolute; width: max-content; transform: translateX(-50%); animation: pop 0.4s var(--ease) 2.5s backwards; }
   @keyframes pop { from { opacity: 0; transform: translate(-50%, 8px); } }
-  .bubble p { padding: 9px 15px; border-radius: 10px; background: var(--paper); font-weight: 600; font-size: 0.95rem; box-shadow: 0 12px 30px -12px rgb(15 20 66 / 0.6); }
+  .bubble p { padding: 8px 16px; border-radius: 8px; background: var(--paper); font-weight: 600; font-size: var(--text-ui); box-shadow: 0 12px 30px -12px rgb(15 20 66 / 0.6); }
   .bubble span { display: block; width: 1px; height: 12px; margin-inline: auto; background: var(--paper); }
 </style>

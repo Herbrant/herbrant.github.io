@@ -35,18 +35,17 @@ const { title, stub, stubNote, tone = "thermal" } = Astro.props;
       radial-gradient(circle var(--r) at calc(100% - var(--stub)) 0, #0000 98%, #000) top / 100% 51% no-repeat,
       radial-gradient(circle var(--r) at calc(100% - var(--stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
   }
-  .orange { background: var(--orange); }
-  .main { padding: 34px 36px 36px; }
+  .orange { background: var(--orange); --link: currentColor; }
+  .main { padding: 36px; }
   h3 { font-size: clamp(2.3rem, 4.6vw, 4rem); line-height: 0.9; text-wrap: balance; }
   .stub { position: relative; }
   .stub::before { content: ""; position: absolute; inset: 24px auto 24px -1px; border-left: 2px dashed currentColor; opacity: 0.4; }
-  .stub-in { height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 36px; transform-origin: top left; transition: transform 0.5s var(--ease); }
-  .ticket:hover .stub-in { transform: rotate(2.5deg); }
+  .stub-in { height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 36px; }
   .big { margin-top: auto; font-size: 3.7rem; line-height: 0.9; }
-  .stub .mono { font-size: 0.8rem; }
+  .stub .mono { font-size: 0.8125rem; }
   @media (max-width: 760px) {
     .ticket { grid-template-columns: 1fr; mask: none; }
-    .main { padding: 26px 24px 24px; }
+    .main { padding: 24px; }
     .stub::before { inset: 0 24px auto; border-left: 0; border-top: 2px dashed currentColor; }
     .stub-in { flex-direction: row-reverse; align-items: baseline; padding: 20px 24px 24px; }
     .big { margin: 0; font-size: 2.8rem; }

@@ -10,6 +10,14 @@
   --sun: #ffc93c;
   --thermal: #fbfbf7;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* Two speeds: feedback, and things that travel. */
+  --fast: 0.16s;
+  --slow: 0.4s;
+  /* Text sizes: meta, interface, body, lead. Headlines set their own. */
+  --text-sm: 0.875rem;
+  --text-ui: 0.9375rem;
+  --text-body: 1.0625rem;
+  --text-lead: 1.25rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -27,7 +35,7 @@ body {
   min-height: 100vh;
   overflow-x: clip;
   color: var(--ink);
-  font: 400 1.0625rem/1.55 "Schibsted Grotesk Variable", ui-sans-serif, sans-serif;
+  font: 400 var(--text-body)/1.55 "Schibsted Grotesk Variable", ui-sans-serif, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 ::selection { background: var(--orange); color: var(--ink); }
@@ -53,25 +61,29 @@ body {
 }
 
 /* The slipped plate: a blue copy sits under the orange one and slides out on hover. */
-.btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; height: 52px; padding-inline: 28px; border-radius: 99px; font-weight: 600; transition: transform 0.45s var(--ease); }
-.btn::before, .btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; transition: transform 0.45s var(--ease); }
+.btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; height: 52px; padding-inline: 28px; border-radius: 99px; font-weight: 600; transition: transform var(--slow) var(--ease); }
+.btn::before, .btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; transition: transform var(--slow) var(--ease); }
 .btn::after { z-index: -1; background: var(--orange); }
 .btn::before { z-index: -2; background: var(--blue); }
 .btn:hover { transform: translate(-2px, -2px); }
-.btn:hover::before, .btn:focus-visible::before { transform: translate(5px, 5px); }
+.btn:hover::before, .btn:focus-visible::before { transform: translate(4px, 4px); }
 .btn:active, .btn:active::before { transform: translate(1px, 1px); }
 
-.btn-line { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 22px; border: 2px solid; border-radius: 99px; font-size: 0.95rem; font-weight: 600; transition: background-color 0.3s, color 0.3s; }
+.btn-line { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 20px; border: 2px solid; border-radius: 99px; font-size: var(--text-ui); font-weight: 600; transition: background-color var(--fast), color var(--fast); }
 .btn-line:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
 
 /* Underline that draws in on hover. */
-.slide { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; transition: background-size 0.45s var(--ease); }
+.slide { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; transition: background-size var(--slow) var(--ease); }
 .slide:hover, .slide:focus-visible { background-size: 100% 2px; }
 
 /* Running text links: an orange marker that fills the line on hover. */
-.prose a { font-weight: 600; background: linear-gradient(var(--orange), var(--orange)) left bottom / 100% 3px no-repeat; transition: background-size 0.3s var(--ease); overflow-wrap: anywhere; }
+.prose a { font-weight: 600; background: linear-gradient(var(--orange), var(--orange)) left bottom / 100% 3px no-repeat; transition: background-size var(--fast) var(--ease); overflow-wrap: anywhere; }
 .prose a:hover { background-size: 100% 100%; }
-.prose p + p { margin-top: 1.1em; }
+.prose p + p { margin-top: 20px; }
+
+/* Links outside running text: always underlined, thicker on hover. */
+.link { text-decoration: underline 2px var(--link, var(--orange)); text-underline-offset: 0.2em; }
+.link:hover { text-decoration-thickness: 4px; }
 
 /* Headline lines rise out of their own baseline. */
 .line { display: block; overflow: hidden; padding-block: 0.06em 0.04em; margin-top: -0.06em; }
