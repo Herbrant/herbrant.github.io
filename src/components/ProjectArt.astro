@@ -1,13 +1,42 @@
 ---
+import type { Project } from "../data/projects";
+
 interface Props {
-  art: "lab" | "marks";
+  art: Project["art"];
 }
 const { art } = Astro.props;
 const screens = Array.from({ length: 12 }, (_, i) => ({ x: 20 + (i % 4) * 92, y: 28 + Math.floor(i / 4) * 100, on: i === 6 }));
+// A corner of the ImpliCrypt catalogue: every arrow is an implication listed there.
+const nodes = [
+  { label: "OWF", x: 200, y: 44, start: true },
+  { label: "UOWHF", x: 92, y: 170 },
+  { label: "PRG", x: 308, y: 170 },
+  { label: "PRF", x: 308, y: 296 },
+];
+const edges = [
+  [0, 1],
+  [0, 2],
+  [2, 3],
+].map(([a, b]) => ({ x1: nodes[a].x, y1: nodes[a].y + 28, x2: nodes[b].x, y2: nodes[b].y - 42 }));
 const rows = [130, 96, 150, 112, 138, 90];
 ---
 
 <svg viewBox="0 0 400 340" aria-hidden="true">
+  {art === "graph" && (
+    <>
+      <defs>
+        <marker id="tip" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--ink)" /></marker>
+      </defs>
+      {edges.map((e) => <line {...e} stroke="var(--ink)" stroke-width="4" marker-end="url(#tip)" />)}
+      {nodes.map((n) => (
+        <g transform={`translate(${n.x - 64} ${n.y - 28})`}>
+          <rect x="6" y="6" width="128" height="56" rx="10" fill="var(--blue)" />
+          <rect width="128" height="56" rx="10" fill={n.start ? "var(--orange)" : "var(--thermal)"} />
+          <text class="mono" x="64" y="29" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">{n.label}</text>
+        </g>
+      ))}
+    </>
+  )}
   {art === "lab"
     ? screens.map((s) => (
         <g transform={`translate(${s.x} ${s.y})`}>
@@ -16,7 +45,7 @@ const rows = [130, 96, 150, 112, 138, 90];
           <path d="M31 54h14l4 14H27z" fill="var(--night)" />
         </g>
       ))
-    : (
+    : art === "marks" && (
         <g transform="rotate(4 200 170)">
           <rect x="70" y="14" width="260" height="316" rx="8" fill="var(--blue)" transform="translate(9 9)" />
           <rect x="70" y="14" width="260" height="316" rx="8" fill="var(--thermal)" />
@@ -31,5 +60,6 @@ const rows = [130, 96, 150, 112, 138, 90];
 </svg>
 
 <style>
+  text { font-size: 21px; font-weight: 600; }
   svg { display: block; overflow: visible; width: 100%; max-width: 440px; margin-inline: auto; }
 </style>

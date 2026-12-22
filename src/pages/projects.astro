@@ -14,6 +14,11 @@ import Layout from "../layouts/Layout.astro";
           <h2 class="display">{p.name}</h2>
           <p class="body">{p.body}</p>
           <p class="mono">{p.authors}</p>
+          {p.links && (
+            <div class="links">
+              {p.links.map((l) => <a class="btn-line" href={l.href}>{l.label}</a>)}
+            </div>
+          )}
         </div>
         <ProjectArt art={p.art} />
       </article>
@@ -26,8 +31,10 @@ import Layout from "../layouts/Layout.astro";
   article { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 40px 56px; padding: clamp(28px, 5vw, 64px); border-radius: 28px; }
   .lab { background: var(--blue); color: var(--paper); }
   .marks { background: var(--orange); }
+  .graph { background: var(--sun); }
   h2 { font-size: clamp(3.2rem, 8vw, 7.2rem); line-height: 0.86; }
   .body { max-width: 38rem; margin-top: 24px; font-size: var(--text-body); }
   .mono { margin-top: 24px; }
+  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
   @media (max-width: 900px) { article { grid-template-columns: 1fr; } }
 </style>
