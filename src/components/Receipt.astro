@@ -1,0 +1,84 @@
+---
+import { experience, education } from "../data/resume";
+import { hobbies } from "../data/hobbies";
+import { projects } from "../data/projects";
+import { research } from "../data/research";
+import { nav, site } from "../data/site";
+import { teaching } from "../data/teaching";
+import { seeded } from "../lib/city";
+
+// Each printed value is the number of entries on that page.
+const counts: Record<string, number> = {
+  "/research/": research.flatMap((s) => s.groups.flat()).length,
+  "/teaching/": teaching.flatMap((s) => s.items).length,
+  "/resume/": experience.flatMap((c) => c.roles).length + education.length,
+  "/projects/": projects.length,
+  "/hobbies/": hobbies.length,
+};
+const rand = seeded(77);
+const bars = Array.from({ length: 46 }, () => ({ w: 1 + Math.floor(rand() * 3.4), gap: 1 + Math.floor(rand() * 2.2) }));
+---
+
+<div class="printer" data-receipt>
+  <div class="slot" aria-hidden="true"><div></div></div>
+  <div class="feed">
+    <div class="paper">
+      <p class="display name">{site.name}</p>
+      <hr />
+      <ul class="mono">
+        {nav.map((l) => (
+          <li>
+            <a href={l.href}>
+              <span>{l.label}</span><i aria-hidden="true"></i><b aria-hidden="true">{counts[l.href]}</b>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <hr />
+      <div class="barcode" aria-hidden="true">{bars.map((b) => <span style={`width:${b.w}px;margin-right:${b.gap}px`} />)}</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // The receipt prints the first time it scrolls into view; without JS it is simply there.
+  const el = document.querySelector<HTMLElement>("[data-receipt]");
+  if (el && matchMedia("(prefers-reduced-motion: no-preference)").matches && el.getBoundingClientRect().top > innerHeight * 0.8) {
+    el.classList.add("waiting");
+    new IntersectionObserver((entries, io) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      el.classList.replace("waiting", "printing");
+      io.disconnect();
+    }, { threshold: 0.25 }).observe(el);
+  }
+</script>
+
+<style>
+  .printer { width: 100%; max-width: 430px; margin-inline: auto; }
+  .slot { position: relative; z-index: 1; height: 28px; padding: 12px 20px 0; border-radius: 10px; background: var(--ink); }
+  .slot div { height: 6px; border-radius: 9px; background: var(--night); }
+  .feed { overflow: hidden; margin-top: -10px; padding: 0 12px 32px; }
+  .paper {
+    --z: 9px;
+    padding: 44px 30px 52px;
+    background: var(--thermal);
+    transform: rotate(0.8deg);
+    transform-origin: top;
+    mask:
+      conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) bottom / calc(2 * var(--z)) var(--z) repeat-x,
+      linear-gradient(#000 0 0) top / 100% calc(100% - var(--z) + 1px) no-repeat;
+  }
+  .waiting .paper { transform: translateY(-101%); }
+  .printing .paper { animation: print 2.2s cubic-bezier(0.5, 0, 0.25, 1); }
+  @keyframes print { from { transform: translateY(-101%); } }
+  .name { font-size: 2.1rem; line-height: 1; text-align: center; }
+  hr { margin: 24px 0; border: 0; border-top: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
+  li a { position: relative; display: flex; align-items: baseline; gap: 8px; padding: 9px 8px; font-size: 0.875rem; }
+  li a::before { content: ""; position: absolute; inset: 0; border-radius: 3px; background: var(--orange); opacity: 0.8; transform: skewX(-6deg) scaleX(0); transform-origin: left; transition: transform 0.4s var(--ease); }
+  li a:hover::before, li a:focus-visible::before { transform: skewX(-6deg) scaleX(1); }
+  li a > * { position: relative; }
+  i { flex: 1; border-bottom: 2px dotted color-mix(in srgb, var(--ink) 35%, transparent); }
+  b { font-weight: 600; }
+  .barcode { display: flex; justify-content: center; height: 48px; margin-top: 28px; }
+  .barcode span { background: var(--ink); }
+</style>

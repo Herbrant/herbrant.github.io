@@ -1,0 +1,51 @@
+---
+import { nav, site } from "../data/site";
+import Penguin from "./Penguin.astro";
+
+const here = Astro.url.pathname.replace(/\/?$/, "/");
+---
+
+<header class="wrap">
+  <a href="/" class="brand" aria-label={`${site.name}, home`}>
+    <span class="mark"><Penguin /></span>
+    <span class="display">{site.name}</span>
+  </a>
+  <nav aria-label="Main">
+    <ul>
+      {nav.map((link) => (
+        <li><a href={link.href} aria-current={here === link.href ? "page" : undefined}><span>{link.label}</span></a></li>
+      ))}
+    </ul>
+  </nav>
+</header>
+
+<style>
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 32px; min-height: 80px; padding-block: 14px; }
+  .brand { display: flex; align-items: center; gap: 11px; }
+  .brand .display { font-size: 1.65rem; font-weight: 800; line-height: 1; letter-spacing: -0.01em; }
+  .mark { width: 28px; transition: transform 0.7s var(--ease); transform-origin: 50% 90%; }
+  .mark :global(svg) { display: block; width: 100%; }
+  .brand:hover .mark { transform: rotate(-14deg); }
+  ul { display: flex; flex-wrap: wrap; margin-inline: -16px; }
+  li a { position: relative; display: block; padding: 10px 16px; font-size: 0.95rem; font-weight: 500; }
+  li a::before {
+    content: "";
+    position: absolute;
+    inset: auto 10px 9px;
+    height: 9px;
+    border-radius: 2px;
+    background: var(--orange);
+    mix-blend-mode: multiply;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s var(--ease);
+  }
+  li a:hover::before, li a:focus-visible::before, li a[aria-current]::before { transform: scaleX(1); }
+  li span { position: relative; }
+  @media (max-width: 760px) {
+    nav { width: 100%; }
+    ul { justify-content: space-between; margin-inline: -5px; }
+    li a { padding: 10px 5px; font-size: 0.8125rem; }
+    li a::before { inset-inline: 2px; }
+  }
+</style>

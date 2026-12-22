@@ -1,0 +1,33 @@
+---
+import PageHead from "../components/PageHead.astro";
+import Ticket from "../components/Ticket.astro";
+import { teaching } from "../data/teaching";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Teaching">
+  <PageHead title="Teaching" />
+  {teaching.map((section, i) => (
+    <section class="wrap">
+      <h2>{section.title}</h2>
+      <ul>
+        {section.items.map((item) => (
+          <Ticket title={item.title} stub={item.year} stubNote={item.place} tone={i === 1 ? "orange" : "thermal"}>
+            {item.note && <p class="note" set:html={item.note} />}
+            <div class="links">
+              {item.links.map((l) => <a class="btn-line" href={l.href}>{l.label}</a>)}
+            </div>
+          </Ticket>
+        ))}
+      </ul>
+    </section>
+  ))}
+</Layout>
+
+<style>
+  section { margin-bottom: clamp(3.5rem, 7vw, 6rem); }
+  h2 { margin-bottom: 24px; font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 600; line-height: 1.15; }
+  ul { display: grid; gap: 20px; }
+  .note { margin-top: 14px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
+</style>

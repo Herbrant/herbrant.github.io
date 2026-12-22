@@ -1,0 +1,20 @@
+---
+import PageHead from "../components/PageHead.astro";
+import { Content } from "../content/privacy.md";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Privacy">
+  <PageHead title="Privacy" />
+  <div class="wrap"><div class="prose text"><Content /></div></div>
+</Layout>
+
+<style>
+  .text { max-width: 46rem; }
+  .text :global(h2) { margin: 2.2em 0 0.5em; padding-top: 18px; border-top: 2px solid; font: 800 clamp(2rem, 3.4vw, 2.9rem) / 0.95 "Big Shoulders Display Variable", sans-serif; text-transform: uppercase; }
+  .text :global(ul) { display: grid; gap: 10px; margin-block: 1em; }
+  .text :global(li) { position: relative; padding-left: 22px; }
+  .text :global(li)::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 9px; height: 9px; border-radius: 2px; background: var(--orange); }
+  .text :global(ul + p) { margin-top: 1.1em; }
+  .text :global(hr) { margin-block: 2.5em 1.5em; border: 0; border-top: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
+</style>

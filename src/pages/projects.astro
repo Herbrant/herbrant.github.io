@@ -1,0 +1,33 @@
+---
+import PageHead from "../components/PageHead.astro";
+import ProjectArt from "../components/ProjectArt.astro";
+import { projects } from "../data/projects";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Projects">
+  <PageHead title="Projects" />
+  <div class="wrap list">
+    {projects.map((p) => (
+      <article class={p.art}>
+        <div>
+          <h2 class="display">{p.name}</h2>
+          <p class="body">{p.body}</p>
+          <p class="mono">{p.authors}</p>
+        </div>
+        <ProjectArt art={p.art} />
+      </article>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .list { display: grid; gap: 24px; }
+  article { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 40px 56px; padding: clamp(28px, 5vw, 64px); border-radius: 28px; }
+  .lab { background: var(--blue); color: var(--paper); }
+  .marks { background: var(--orange); }
+  h2 { font-size: clamp(3.2rem, 8vw, 7.2rem); line-height: 0.86; }
+  .body { max-width: 38rem; margin-top: 24px; font-size: 1.1rem; }
+  .mono { margin-top: 24px; }
+  @media (max-width: 900px) { article { grid-template-columns: 1fr; } }
+</style>

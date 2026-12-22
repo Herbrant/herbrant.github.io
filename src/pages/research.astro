@@ -1,0 +1,49 @@
+---
+import PageHead from "../components/PageHead.astro";
+import { research } from "../data/research";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Research">
+  <PageHead title="Research" />
+  {research.map((section) => (
+    <section class="wrap">
+      <h2>{section.title}</h2>
+      <div class="groups">
+        {section.groups.map((group) => (
+          <ul>
+            {group.map((p) => (
+              <li>
+                <p class="display year">{p.year}</p>
+                <div>
+                  <h3><a href={p.href}><span>{p.title}</span></a></h3>
+                  <p class="authors">{p.authors}</p>
+                  <p class="mono">{p.venue}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </section>
+  ))}
+</Layout>
+
+<style>
+  section { display: grid; grid-template-columns: 1fr 4.6fr; gap: 24px 48px; margin-bottom: clamp(4rem, 8vw, 7rem); }
+  h2 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 600; line-height: 1.15; padding-top: 18px; }
+  /* The gap between two groups is where the original page had its rule. */
+  ul + ul { margin-top: clamp(3.5rem, 6vw, 5.5rem); }
+  li { display: grid; grid-template-columns: 150px 1fr; gap: 8px 24px; padding-block: 22px 34px; border-top: 2px solid; }
+  .year { font-size: 3.6rem; line-height: 0.85; }
+  h3 { font-family: "Big Shoulders Display Variable", sans-serif; font-weight: 800; font-size: clamp(1.75rem, 3vw, 2.55rem); line-height: 1; text-wrap: balance; }
+  h3 a span { background: linear-gradient(var(--orange), var(--orange)) left 88% / 0 38% no-repeat; transition: background-size 0.6s var(--ease); }
+  h3 a:hover span, h3 a:focus-visible span { background-size: 100% 38%; }
+  .authors { margin-top: 12px; }
+  .mono { margin-top: 6px; color: var(--ink-soft); }
+  @media (max-width: 1000px) { section { grid-template-columns: 1fr; } }
+  @media (max-width: 640px) {
+    li { grid-template-columns: 1fr; }
+    .year { font-size: 2.2rem; }
+  }
+</style>

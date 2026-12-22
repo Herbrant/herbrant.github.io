@@ -1,0 +1,24 @@
+---
+import { seeded } from "../lib/city";
+
+interface Props {
+  count?: number;
+  seed?: number;
+}
+const { count = 60, seed = 9 } = Astro.props;
+const rand = seeded(seed);
+const stars = Array.from({ length: count }, () => ({
+  left: (rand() * 100).toFixed(2),
+  top: (rand() * 70).toFixed(2),
+  size: rand() > 0.85 ? 4 : rand() > 0.5 ? 2.5 : 1.5,
+}));
+---
+
+<div class="stars" aria-hidden="true">
+  {stars.map((s) => <span style={`left:${s.left}%;top:${s.top}%;width:${s.size}px;height:${s.size}px`} />)}
+</div>
+
+<style>
+  .stars { position: absolute; inset: 0; pointer-events: none; }
+  span { position: absolute; border-radius: 50%; background: var(--paper); }
+</style>

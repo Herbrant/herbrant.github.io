@@ -1,0 +1,35 @@
+---
+interface Props {
+  art: "lab" | "marks";
+}
+const { art } = Astro.props;
+const screens = Array.from({ length: 12 }, (_, i) => ({ x: 20 + (i % 4) * 92, y: 28 + Math.floor(i / 4) * 100, on: i === 6 }));
+const rows = [130, 96, 150, 112, 138, 90];
+---
+
+<svg viewBox="0 0 400 340" aria-hidden="true">
+  {art === "lab"
+    ? screens.map((s) => (
+        <g transform={`translate(${s.x} ${s.y})`}>
+          <rect width="76" height="54" rx="6" fill="var(--night)" />
+          <rect x="7" y="7" width="62" height="40" rx="2" fill={s.on ? "var(--orange)" : "#1d2466"} />
+          <path d="M31 54h14l4 14H27z" fill="var(--night)" />
+        </g>
+      ))
+    : (
+        <g transform="rotate(4 200 170)">
+          <rect x="70" y="14" width="260" height="316" rx="8" fill="var(--blue)" transform="translate(9 9)" />
+          <rect x="70" y="14" width="260" height="316" rx="8" fill="var(--thermal)" />
+          {rows.map((w, i) => (
+            <g transform={`translate(94 ${44 + i * 46})`}>
+              <rect width={w} height="20" rx="3" fill="var(--ink)" />
+              <rect x="180" width="32" height="20" rx="3" fill={i === 2 ? "var(--orange)" : "color-mix(in srgb, var(--ink) 25%, transparent)"} />
+            </g>
+          ))}
+        </g>
+      )}
+</svg>
+
+<style>
+  svg { display: block; overflow: visible; width: 100%; max-width: 440px; margin-inline: auto; }
+</style>

@@ -1,0 +1,65 @@
+---
+import Poster from "../components/Poster.astro";
+import Receipt from "../components/Receipt.astro";
+import { socials } from "../data/site";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout>
+  <section class="wrap hero">
+    <div class="copy">
+      <h1 class="display">
+        <span class="line"><span>Hi, I'm</span></span>
+        <span class="line second"><span>Davide! <span class="wave">👋</span></span></span>
+      </h1>
+      <div class="after">
+        <p class="prose lead">
+          I'm a PhD student of the <a href="https://crypto.dmi.unict.it">Crypto@UniCT Group</a> at <a href="https://unict.it">University of Catania</a>. My supervisor is the professor <a href="https://catalano.dmi.unict.it">Dario Catalano</a>.
+        </p>
+        <div class="actions">
+          <a class="btn" href="/research/">Research</a>
+          <a class="slide more" href="/resume/">Resume</a>
+        </div>
+        <ul class="mono socials" aria-label="Contacts">
+          {socials.map((s) => <li><a class="slide" rel="me" href={s.href}>{s.label}</a></li>)}
+        </ul>
+      </div>
+    </div>
+    <Poster />
+  </section>
+
+  <section class="wrap about">
+    <div>
+      <h2 class="display h2">About me</h2>
+      <div class="prose body">
+        <p>My research interests are focused on theoretical and pratical aspects of cryptography. A list of my works is on my <a href="/research/">Research</a> page.</p>
+        <p>During my master's degree, I worked as a teaching assistant for various bachelor's-level courses. This is how I discovered my passion for <a href="/teaching/">teaching</a>. After that, I got a position as Temporary Research Fellow at the University of Catania, where I worked on IoT development.</p>
+        <p>See my <a href="/resume/">Resume</a> for more details.</p>
+      </div>
+    </div>
+    <Receipt />
+  </section>
+</Layout>
+
+<style>
+  .hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: end; gap: 56px; padding-block: 24px clamp(4rem, 7vw, 6rem); }
+  .copy { padding-bottom: 24px; }
+  h1 { font-size: clamp(4.6rem, 11.6vw, 10.4rem); line-height: 0.84; }
+  /* Room for the comma, which would otherwise read as an accent on the A below. */
+  h1 .line:first-child { padding-bottom: 0.17em; }
+  .second { margin-top: 0; white-space: nowrap; }
+  .second > span { animation-delay: 0.21s; }
+  .wave { font-size: 0.55em; vertical-align: 0.1em; letter-spacing: 0; }
+  .after { animation: up 0.8s var(--ease) 0.6s backwards; }
+  @keyframes up { from { opacity: 0; transform: translateY(20px); } }
+  .lead { max-width: 34rem; margin-top: 32px; font-size: clamp(1.08rem, 1.5vw, 1.3rem); line-height: 1.5; }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
+  .more { font-weight: 600; }
+  .socials { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 34px; }
+  .about { display: grid; grid-template-columns: 1fr 430px; gap: 96px; align-items: start; padding-block: clamp(3rem, 8vw, 8rem); }
+  .body { max-width: 36rem; margin-top: 32px; font-size: clamp(1.05rem, 1.4vw, 1.22rem); }
+  @media (max-width: 1000px) {
+    .hero, .about { grid-template-columns: 1fr; gap: 48px; }
+    .copy { padding-bottom: 0; }
+  }
+</style>

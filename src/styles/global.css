@@ -1,0 +1,89 @@
+/* Riso print world, after nightshift-astro-template (MIT, see licenses/):
+   every colour is an ink or the paper, and overlapping inks multiply. */
+:root {
+  --paper: #e8ecec;
+  --ink: #151b5b;
+  --ink-soft: color-mix(in srgb, var(--ink) 82%, transparent);
+  --blue: #2c4be0;
+  --night: #0f1442;
+  --orange: #ff5a1f;
+  --sun: #ffc93c;
+  --thermal: #fbfbf7;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; }
+
+html {
+  background: var(--paper);
+  scrollbar-color: var(--ink) var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  min-height: 100vh;
+  overflow-x: clip;
+  color: var(--ink);
+  font: 400 1.0625rem/1.55 "Schibsted Grotesk Variable", ui-sans-serif, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--orange); color: var(--ink); }
+:focus-visible { outline: 2.5px solid var(--orange); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(20px, 2.5vw, 32px); }
+.display { font-family: "Big Shoulders Display Variable", ui-sans-serif, sans-serif; font-weight: 900; letter-spacing: -0.015em; text-transform: uppercase; }
+.mono { font-family: "Martian Mono Variable", ui-monospace, monospace; font-stretch: 87.5%; font-size: 0.8125rem; line-height: 1.7; }
+.h2 { font-size: clamp(3.2rem, 7.4vw, 7rem); line-height: 0.86; }
+
+/* Paper grain sits above everything so flat fills read as printed. */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  pointer-events: none;
+  opacity: 0.22;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.08 0 0 0 0 0.1 0 0 0 0 0.35 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.halftone {
+  background-image: radial-gradient(circle at center, currentColor 0 1.4px, transparent 1.6px);
+  background-size: 7px 7px;
+}
+
+/* The slipped plate: a blue copy sits under the orange one and slides out on hover. */
+.btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; height: 52px; padding-inline: 28px; border-radius: 99px; font-weight: 600; transition: transform 0.45s var(--ease); }
+.btn::before, .btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; transition: transform 0.45s var(--ease); }
+.btn::after { z-index: -1; background: var(--orange); }
+.btn::before { z-index: -2; background: var(--blue); }
+.btn:hover { transform: translate(-2px, -2px); }
+.btn:hover::before, .btn:focus-visible::before { transform: translate(5px, 5px); }
+.btn:active, .btn:active::before { transform: translate(1px, 1px); }
+
+.btn-line { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 22px; border: 2px solid; border-radius: 99px; font-size: 0.95rem; font-weight: 600; transition: background-color 0.3s, color 0.3s; }
+.btn-line:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+
+/* Underline that draws in on hover. */
+.slide { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; transition: background-size 0.45s var(--ease); }
+.slide:hover, .slide:focus-visible { background-size: 100% 2px; }
+
+/* Running text links: an orange marker that fills the line on hover. */
+.prose a { font-weight: 600; background: linear-gradient(var(--orange), var(--orange)) left bottom / 100% 3px no-repeat; transition: background-size 0.3s var(--ease); overflow-wrap: anywhere; }
+.prose a:hover { background-size: 100% 100%; }
+.prose p + p { margin-top: 1.1em; }
+
+/* Headline lines rise out of their own baseline. */
+.line { display: block; overflow: hidden; padding-block: 0.06em 0.04em; margin-top: -0.06em; }
+.line > span { display: block; animation: rise 1s var(--ease) 0.1s backwards; }
+@keyframes rise { from { transform: translateY(108%); } }
+
+.skip { position: absolute; left: 20px; top: -60px; z-index: 80; padding: 8px 16px; background: var(--ink); color: var(--paper); border-radius: 0 0 8px 8px; }
+.skip:focus { top: 0; }
+
+@view-transition { navigation: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  @view-transition { navigation: none; }
+}

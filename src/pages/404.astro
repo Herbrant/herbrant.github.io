@@ -1,0 +1,16 @@
+---
+import PageHead from "../components/PageHead.astro";
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout title="Page Not Found" noindex>
+  <PageHead title="Page Not Found 😕">
+    <p class="mono">Error 404</p>
+    <p class="msg">It seems that the page you've requested does not exist.</p>
+  </PageHead>
+</Layout>
+
+<style>
+  .mono { margin-top: 28px; }
+  .msg { margin-top: 8px; font-size: 1.2rem; }
+</style>

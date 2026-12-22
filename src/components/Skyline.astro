@@ -1,0 +1,45 @@
+---
+import { CITY, CITY_H, CITY_W, WIN_H, WIN_W } from "../lib/city";
+
+interface Props {
+  /** Share of windows lit, 0 to 1. */
+  lit?: number;
+  /** Start with every window lit, then switch them off one by one. */
+  goDark?: boolean;
+  class?: string;
+}
+const { lit = 0, goDark = false, class: className } = Astro.props;
+const { buildings, windows, awake } = CITY;
+---
+
+<svg viewBox={`0 0 ${CITY_W} ${CITY_H}`} preserveAspectRatio="xMidYMax slice" class:list={["skyline", { "go-dark": goDark }, className]} aria-hidden="true">
+  <g class="body">
+    {buildings.map((b) => (
+      <>
+        <rect x={b.x} y={CITY_H - b.h} width={b.w} height={b.h} />
+        {b.step > 0 && <rect x={b.x + b.w * 0.25} y={CITY_H - b.h - b.step} width={b.w * 0.5} height={b.step + 1} />}
+      </>
+    ))}
+  </g>
+  {windows.filter((w) => w !== awake).map((w) => (
+    <rect
+      x={w.x}
+      y={w.y}
+      width={WIN_W}
+      height={WIN_H}
+      class={w.threshold < lit ? "on" : "off"}
+      style={goDark ? `animation-delay:${(0.9 + w.threshold * 1.5).toFixed(2)}s` : undefined}
+    />
+  ))}
+  <rect x={awake.x - 1} y={awake.y - 1} width={WIN_W + 2} height={WIN_H + 2} class="awake" />
+</svg>
+
+<style>
+  .skyline { display: block; width: 100%; height: 100%; }
+  .body { fill: var(--building, var(--night)); }
+  .on { fill: var(--sun); }
+  .off { fill: var(--window-off, #1d2466); }
+  .awake { fill: var(--orange); }
+  .go-dark .off { animation: switch-off 0.35s ease-out backwards; }
+  @keyframes switch-off { from { fill: var(--sun); } }
+</style>
