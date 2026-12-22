@@ -13,7 +13,7 @@ import Layout from "../layouts/Layout.astro";
         <div>
           <h2 class="display">{p.name}</h2>
           <p class="body">{p.body}</p>
-          <p class="mono">{p.authors}</p>
+          <p class="mono">{p.authors.map((a, i) => <>{i > 0 && ", "}{a.href ? <a class="link" href={a.href}>{a.name}</a> : a.name}</>)}</p>
           {p.links && (
             <div class="links">
               {p.links.map((l) => <a class="btn-line" href={l.href}>{l.label}</a>)}
@@ -28,7 +28,7 @@ import Layout from "../layouts/Layout.astro";
 
 <style>
   .list { display: grid; gap: 24px; }
-  article { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 40px 56px; padding: clamp(28px, 5vw, 64px); border-radius: 28px; }
+  article { --link: currentColor; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 40px 56px; padding: clamp(28px, 5vw, 64px); border-radius: 28px; }
   .lab { background: var(--blue); color: var(--paper); }
   .marks { background: var(--orange); }
   .graph { background: var(--sun); }
