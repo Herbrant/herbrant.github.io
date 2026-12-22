@@ -1,6 +1,5 @@
 export const site = {
   name: "Davide Carnemolla",
-  surname: "Carnemolla",
   description: "Davide Carnemolla's Portfolio",
   headline: "I'm only human 🤖",
 };
