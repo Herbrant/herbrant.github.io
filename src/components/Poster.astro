@@ -2,7 +2,6 @@
 import { Image } from "astro:assets";
 import profile from "../assets/profile.jpg";
 import { site } from "../data/site";
-import { AWAKE_POS } from "../lib/city";
 import Skyline from "./Skyline.astro";
 import Stars from "./Stars.astro";
 ---
@@ -19,10 +18,6 @@ import Stars from "./Stars.astro";
   </div>
   <div class="city">
     <Skyline goDark />
-    <div class="bubble" style={`left:${AWAKE_POS.left}%;bottom:${100 - AWAKE_POS.top + 5}%`}>
-      <p>{site.headline}</p>
-      <span></span>
-    </div>
   </div>
 </div>
 
@@ -43,8 +38,4 @@ import Stars from "./Stars.astro";
   .portrait::after { content: ""; position: absolute; inset: 0; background: var(--ink); mix-blend-mode: lighten; }
 
   .city { position: absolute; bottom: 0; left: 50%; width: 170%; aspect-ratio: 1200 / 360; transform: translateX(-54%); }
-  .bubble { position: absolute; width: max-content; transform: translateX(-50%); animation: pop 0.4s var(--ease) 2.5s backwards; }
-  @keyframes pop { from { opacity: 0; transform: translate(-50%, 8px); } }
-  .bubble p { padding: 8px 16px; border-radius: 8px; background: var(--paper); font-weight: 600; font-size: var(--text-ui); box-shadow: 0 12px 30px -12px rgb(15 20 66 / 0.6); }
-  .bubble span { display: block; width: 1px; height: 12px; margin-inline: auto; background: var(--paper); }
 </style>

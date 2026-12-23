@@ -16,8 +16,8 @@
   /* Text sizes: meta, interface, body, lead. Headlines set their own. */
   --text-sm: 0.875rem;
   --text-ui: 0.9375rem;
-  --text-body: 1.0625rem;
-  --text-lead: 1.25rem;
+  --text-body: 1rem;
+  --text-lead: 1.125rem;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -44,7 +44,7 @@ body {
 .wrap { width: 100%; max-width: 1320px; margin-inline: auto; padding-inline: clamp(20px, 2.5vw, 32px); }
 .display { font-family: "Big Shoulders Display Variable", ui-sans-serif, sans-serif; font-weight: 900; letter-spacing: -0.015em; text-transform: uppercase; }
 .mono { font-family: "Martian Mono Variable", ui-monospace, monospace; font-stretch: 87.5%; font-size: 0.8125rem; line-height: 1.7; }
-.h2 { font-size: clamp(3.2rem, 7.4vw, 7rem); line-height: 0.86; }
+.h2 { font-size: clamp(2.25rem, 4.5vw, 3.75rem); line-height: 0.9; }
 
 /* Paper grain sits above everything so flat fills read as printed. */
 .grain {

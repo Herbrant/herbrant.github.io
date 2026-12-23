@@ -37,17 +37,17 @@ const { title, stub, stubNote, tone = "thermal" } = Astro.props;
   }
   .orange { background: var(--orange); --link: currentColor; }
   .main { padding: 36px; }
-  h3 { font-size: clamp(2.3rem, 4.6vw, 4rem); line-height: 0.9; text-wrap: balance; }
+  h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 0.95; text-wrap: balance; }
   .stub { position: relative; }
   .stub::before { content: ""; position: absolute; inset: 24px auto 24px -1px; border-left: 2px dashed currentColor; opacity: 0.4; }
   .stub-in { height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 36px; }
-  .big { margin-top: auto; font-size: 3.7rem; line-height: 0.9; }
+  .big { margin-top: auto; font-size: 2.6rem; line-height: 0.9; }
   .stub .mono { font-size: 0.8125rem; }
   @media (max-width: 760px) {
     .ticket { grid-template-columns: 1fr; mask: none; }
     .main { padding: 24px; }
     .stub::before { inset: 0 24px auto; border-left: 0; border-top: 2px dashed currentColor; }
     .stub-in { flex-direction: row-reverse; align-items: baseline; padding: 20px 24px 24px; }
-    .big { margin: 0; font-size: 2.8rem; }
+    .big { margin: 0; font-size: 2.1rem; }
   }
 </style>

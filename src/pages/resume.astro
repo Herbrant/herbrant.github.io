@@ -59,9 +59,9 @@ import Layout from "../layouts/Layout.astro";
   .company { display: grid; grid-template-columns: 1fr 2.6fr; gap: 16px 48px; margin-top: clamp(2.5rem, 5vw, 4rem); }
   h3 { padding-top: 20px; font-size: var(--text-lead); font-weight: 600; line-height: 1.25; }
   li { display: grid; grid-template-columns: 250px 1fr; gap: 8px 24px; padding-block: 24px 32px; border-top: 2px solid rgb(232 236 236 / 0.3); }
-  .dates { font-size: 3.6rem; line-height: 0.85; color: var(--orange); white-space: nowrap; }
+  .dates { font-size: 2.6rem; line-height: 0.85; color: var(--orange); white-space: nowrap; }
   li:first-child { border-color: var(--orange); }
-  h4 { font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 800; line-height: 0.95; margin-bottom: 8px; }
+  h4 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 800; line-height: 0.95; margin-bottom: 8px; }
   .mono { margin-top: 4px; opacity: 0.8; }
   .city { position: relative; aspect-ratio: 1200 / 360; min-height: 190px; width: 100%; }
   .education { padding-top: clamp(4rem, 8vw, 7rem); }
@@ -74,6 +74,6 @@ import Layout from "../layouts/Layout.astro";
   }
   @media (max-width: 640px) {
     li { grid-template-columns: 1fr; }
-    .dates { font-size: 2.4rem; }
+    .dates { font-size: 2rem; }
   }
 </style>

@@ -1,7 +1,6 @@
 export const site = {
   name: "Davide Carnemolla",
   description: "Davide Carnemolla's Portfolio",
-  headline: "I'm only human 🤖",
 };
 
 export const nav = [
