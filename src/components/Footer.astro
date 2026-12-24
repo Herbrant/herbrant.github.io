@@ -1,24 +1,16 @@
----
-import { nav, site, socials } from "../data/site";
----
-
 <footer class="wrap">
-  <div class="cols">
-    <nav aria-label="Pages">
-      <ul>{nav.map((l) => <li><a class="slide" href={l.href}>{l.label}</a></li>)}</ul>
-    </nav>
-    <ul aria-label="Contacts">{socials.map((l) => <li><a class="slide" rel="me" href={l.href}>{l.label}</a></li>)}</ul>
-  </div>
   <div class="legal">
-    <p>© {new Date().getFullYear()} {site.name}</p>
-    <p><a class="slide" href="/privacy/">Privacy</a></p>
+    <p><a class="slide tap" href="/privacy/">Privacy</a></p>
     <p>Powered by <a class="slide" href="https://astro.build">Astro</a>, styled after <a class="slide" href="https://github.com/Wiktorkulas51/nightshift-astro-template">Nightshift</a></p>
   </div>
 </footer>
 
 <style>
   footer { padding-block: clamp(4rem, 8vw, 7rem) 32px; }
-  .cols ul { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: var(--text-ui); font-weight: 500; }
-  .cols { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 48px; }
-  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; margin-top: 32px; padding-top: 20px; border-top: 2px solid; font-size: var(--text-sm); }
+  .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; padding-top: 20px; border-top: 2px solid; font-size: var(--text-sm); }
+  @media (max-width: 800px) { .legal { gap: 0 32px; align-items: center; padding-top: 12px; } }
+  @media (max-width: 600px) {
+    footer { padding-block: 40px 24px; }
+    .legal { display: block; }
+  }
 </style>

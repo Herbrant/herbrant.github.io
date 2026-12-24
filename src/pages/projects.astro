@@ -36,5 +36,8 @@ import Layout from "../layouts/Layout.astro";
   .body { max-width: 38rem; margin-top: 24px; font-size: var(--text-body); }
   .mono { margin-top: 24px; }
   .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  @media (max-width: 900px) { article { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    article { grid-template-columns: 1fr; gap: 28px; padding-block: 28px; }
+    article :global(svg) { max-width: 200px; }
+  }
 </style>

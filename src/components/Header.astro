@@ -11,14 +11,14 @@ const current = (href: string) => (here === href ? "page" : here.startsWith(href
     <span class="mark"><Penguin /></span>
     <span class="display">{site.name}</span>
   </a>
-  <nav aria-label="Main">
+  <nav id="menu" popover aria-label="Main">
     <ul>
       {nav.map((link) => (
         <li><a href={link.href} aria-current={current(link.href)}><span>{link.label}</span></a></li>
       ))}
     </ul>
   </nav>
-  <button type="button" data-theme-toggle aria-label="Switch between light and dark mode">
+  <button type="button" class="theme" data-theme-toggle aria-label="Switch between light and dark mode">
     <svg viewBox="0 0 24 24" aria-hidden="true">
       <path class="moon" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
       <g class="sun">
@@ -27,7 +27,22 @@ const current = (href: string) => (here === href ? "page" : here.startsWith(href
       </g>
     </svg>
   </button>
+  <button type="button" class="menu" popovertarget="menu" aria-label="Menu">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="bars" d="M3 6h18M3 12h18M3 18h18" />
+      <path class="cross" d="M5 5l14 14M19 5L5 19" />
+    </svg>
+  </button>
 </header>
+
+<script>
+  // The popover opens and closes by itself; it only has to be shut when the page is left,
+  // or the Back button would bring it back open, and when the bar has room for the links again.
+  const menu = document.getElementById("menu");
+  const close = () => menu?.hidePopover?.();
+  addEventListener("pagehide", close);
+  matchMedia("(max-width: 800px)").addEventListener("change", close);
+</script>
 
 <style>
   header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 80px; padding-block: 16px; }
@@ -51,25 +66,45 @@ const current = (href: string) => (here === href ? "page" : here.startsWith(href
   }
   li a:hover::before, li a:focus-visible::before, li a[aria-current]::before { transform: scaleX(1); }
   li span { position: relative; }
-  nav { margin-left: auto; }
+  /* On wide screens the popover is an ordinary part of the bar. */
+  nav { display: block; position: static; width: auto; height: auto; margin-left: auto; padding: 0; border: 0; overflow: visible; background: none; color: inherit; }
   button { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -10px -8px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: transform var(--slow) var(--ease); }
-  button:hover { transform: rotate(-14deg); }
+  .theme:hover { transform: rotate(-14deg); }
   svg { width: 24px; stroke-width: 2.5; stroke-linecap: round; }
   /* The icon is the theme you would switch to. */
   .moon { fill: light-dark(var(--fg), transparent); }
+  .menu { display: none; }
+  .menu path { fill: none; stroke: currentColor; }
+  .cross { opacity: 0; }
   .sun { fill: light-dark(transparent, var(--sun)); stroke: light-dark(transparent, var(--sun)); }
   /* Without JavaScript the system theme still applies, but there is nothing to switch. */
-  @media (scripting: none) { button { display: none; } }
+  @media (scripting: none) { .theme { display: none; } }
   @media (max-width: 860px) {
     ul { margin-inline: -9px; }
     li a { padding-inline: 9px; }
     li a::before { inset-inline: 7px; }
   }
   @media (max-width: 800px) {
-    nav { order: 1; width: 100%; }
-    ul { justify-content: space-between; margin-inline: -4px; }
-    li a { padding: 8px 4px 12px; font-size: 0.8125rem; }
-    li a::before { inset-inline: 4px; }
+    header { position: sticky; top: 0; z-index: 60; flex-wrap: nowrap; gap: 0; height: var(--header-h); min-height: 0; padding-block: 0; border-bottom: 2px solid; background: var(--bg); }
+    .brand { min-height: 44px; margin-right: auto; }
+    button { flex: none; margin-block: 0; }
+    .theme { margin-right: 0; }
+    .menu { display: grid; }
+    header:has(:popover-open) .bars { opacity: 0; }
+    header:has(:popover-open) .cross { opacity: 1; }
+
+    nav { position: fixed; inset: var(--header-h) 0 auto; width: 100%; max-width: none; max-height: calc(100dvh - var(--header-h)); margin: 0; padding: 8px clamp(20px, 2.5vw, 32px) 20px; border-bottom: 2px solid; overflow-y: auto; background: var(--bg); color: var(--fg); }
+    nav:not(:popover-open) { display: none; }
+    ul { display: block; margin: 0; }
+    li + li { border-top: 2px solid color-mix(in srgb, var(--fg) 15%, transparent); }
+    li a { display: flex; align-items: center; min-height: 56px; padding: 0; font: 800 1.75rem / 1 "Big Shoulders Display Variable", sans-serif; text-transform: uppercase; }
+    li a::before { display: none; }
+    li a span { background: linear-gradient(var(--mark), var(--mark)) left 82% / 0 34% no-repeat; }
+    li a[aria-current] span { background-size: 100% 34%; }
   }
-  @media (max-width: 399px) { li a { padding-inline: 3px; font-size: 0.75rem; } }
+  @media (max-width: 360px) {
+    .brand { gap: 8px; }
+    .brand .display { font-size: 1.4rem; }
+  }
+  @media print { header { position: static; } }
 </style>

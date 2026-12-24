@@ -13,7 +13,7 @@ import Stars from "./Stars.astro";
       <div class="halftone"></div>
     </div>
     <div class="portrait">
-      <Image src={profile} alt={site.name} widths={[480, 800, 1200]} sizes="(max-width: 1000px) 95vw, 640px" loading="eager" fetchpriority="high" />
+      <Image src={profile} alt={site.name} widths={[480, 800, 1200]} sizes="(max-width: 700px) 95vw, 640px" loading="eager" fetchpriority="high" />
     </div>
   </div>
   <div class="city">
@@ -38,4 +38,10 @@ import Stars from "./Stars.astro";
   .portrait::after { content: ""; position: absolute; inset: 0; background: var(--ink); mix-blend-mode: lighten; }
 
   .city { position: absolute; bottom: 0; left: 50%; width: 170%; aspect-ratio: 1200 / 360; transform: translateX(-54%); }
+  /* On phones a square, with a smaller city so the roofs stay below the face. */
+  @media (max-width: 700px) {
+    .poster { aspect-ratio: 1; }
+    .moon { top: 7%; left: 22%; width: 56%; }
+    .city { width: 120%; }
+  }
 </style>

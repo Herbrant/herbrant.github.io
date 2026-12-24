@@ -26,6 +26,10 @@
   --text-body: 1rem;
   --text-lead: 1.125rem;
 }
+/* Below 800px the header stays on screen, so anchors have to stop under it. */
+@media (max-width: 800px) {
+  :root { --header-h: 60px; scroll-padding-top: calc(var(--header-h) + 16px); }
+}
 /* ThemeScript sets data-theme when the reader picks a theme; otherwise the system decides. */
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
@@ -89,6 +93,11 @@ body {
 /* Underline that draws in on hover. */
 .slide { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; transition: background-size var(--slow) var(--ease); }
 .slide:hover, .slide:focus-visible { background-size: 100% 2px; }
+
+/* Stand-alone links: room for a finger on small screens, with the underline still by the text. */
+@media (max-width: 800px) {
+  .tap { display: inline-block; padding-block: 11px; background-origin: content-box; }
+}
 
 /* Running text links: an orange marker that fills the line on hover. */
 .prose a { font-weight: 600; background: linear-gradient(var(--orange), var(--orange)) left bottom / 100% 3px no-repeat; transition: background-size var(--fast) var(--ease); overflow-wrap: anywhere; }

@@ -28,7 +28,8 @@ import Layout from "../layouts/Layout.astro";
   li:nth-child(2) .disc { background: var(--orange); }
   li:nth-child(3) .disc { background: var(--blue); }
   @media (max-width: 760px) {
-    li { grid-template: none / 1fr; }
-    .disc { grid-area: auto; }
+    li { grid-template: auto auto / minmax(0, 1fr) auto; align-items: center; gap: 16px 20px; }
+    .body { grid-column: 1 / -1; grid-row: 2; }
+    .disc { grid-row: 1; width: 72px; font-size: 2.1rem; }
   }
 </style>
