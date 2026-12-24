@@ -18,10 +18,19 @@ const current = (href: string) => (here === href ? "page" : here.startsWith(href
       ))}
     </ul>
   </nav>
+  <button type="button" data-theme-toggle aria-label="Switch between light and dark mode">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path class="moon" d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" />
+      <g class="sun">
+        <circle cx="12" cy="12" r="4.5" />
+        <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" />
+      </g>
+    </svg>
+  </button>
 </header>
 
 <style>
-  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 32px; min-height: 80px; padding-block: 16px; }
+  header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 16px; min-height: 80px; padding-block: 16px; }
   .brand { display: flex; align-items: center; gap: 12px; }
   .brand .display { font-size: 1.65rem; font-weight: 800; line-height: 1; letter-spacing: -0.01em; }
   .mark { width: 28px; transition: transform var(--slow) var(--ease); transform-origin: 50% 90%; }
@@ -42,13 +51,22 @@ const current = (href: string) => (here === href ? "page" : here.startsWith(href
   }
   li a:hover::before, li a:focus-visible::before, li a[aria-current]::before { transform: scaleX(1); }
   li span { position: relative; }
+  nav { margin-left: auto; }
+  button { display: grid; place-items: center; width: 44px; height: 44px; margin: -8px -10px -8px 0; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; transition: transform var(--slow) var(--ease); }
+  button:hover { transform: rotate(-14deg); }
+  svg { width: 24px; stroke-width: 2.5; stroke-linecap: round; }
+  /* The icon is the theme you would switch to. */
+  .moon { fill: light-dark(var(--fg), transparent); }
+  .sun { fill: light-dark(transparent, var(--sun)); stroke: light-dark(transparent, var(--sun)); }
+  /* Without JavaScript the system theme still applies, but there is nothing to switch. */
+  @media (scripting: none) { button { display: none; } }
   @media (max-width: 860px) {
     ul { margin-inline: -9px; }
     li a { padding-inline: 9px; }
     li a::before { inset-inline: 7px; }
   }
-  @media (max-width: 760px) {
-    nav { width: 100%; }
+  @media (max-width: 800px) {
+    nav { order: 1; width: 100%; }
     ul { justify-content: space-between; margin-inline: -4px; }
     li a { padding: 8px 4px 12px; font-size: 0.8125rem; }
     li a::before { inset-inline: 4px; }

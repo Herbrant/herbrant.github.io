@@ -1,0 +1,45 @@
+---
+// Applies the reader's saved theme before anything is painted, and handles the header button.
+// With nothing saved, global.css follows the system theme on its own.
+---
+
+<script is:inline>
+  {
+    const root = document.documentElement;
+    const system = matchMedia("(prefers-color-scheme: dark)");
+    const colours = { light: "#e8ecec", dark: "#0f1442" };
+
+    const show = (theme) => {
+      if (theme) root.dataset.theme = theme;
+      else delete root.dataset.theme;
+      document.querySelectorAll('meta[name="theme-color"]').forEach((meta) => {
+        meta.content = colours[theme || (meta.media.includes("dark") ? "dark" : "light")];
+      });
+    };
+    // Storage can be blocked: the button then works for the current page only.
+    const restore = () => {
+      try {
+        const saved = localStorage.getItem("theme");
+        show(saved === "light" || saved === "dark" ? saved : null);
+      } catch {}
+    };
+
+    restore();
+    // Pages brought back by the Back button, and other open tabs.
+    addEventListener("pageshow", (event) => event.persisted && restore());
+    addEventListener("storage", restore);
+
+    document.addEventListener("click", (event) => {
+      if (!event.target.closest("[data-theme-toggle]")) return;
+      const preferred = system.matches ? "dark" : "light";
+      const next = (root.dataset.theme || preferred) === "dark" ? "light" : "dark";
+      // Back to the system's own theme: forget the choice and follow the system again.
+      const choice = next === preferred ? null : next;
+      show(choice);
+      try {
+        if (choice) localStorage.setItem("theme", choice);
+        else localStorage.removeItem("theme");
+      } catch {}
+    });
+  }
+</script>

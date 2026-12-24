@@ -9,7 +9,7 @@ interface Props {
 const { title, stub, stubNote, tone = "thermal" } = Astro.props;
 ---
 
-<li class:list={["ticket", tone]}>
+<li class:list={["ticket", tone, { plate: tone === "orange" }]}>
   <div class="main">
     <h3 class="display">{title}</h3>
     <slot />
@@ -29,7 +29,7 @@ const { title, stub, stubNote, tone = "thermal" } = Astro.props;
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--stub);
     border-radius: 20px;
-    background: var(--thermal);
+    background: var(--card);
     /* Punches the two half-circles where the stub tears off. */
     mask:
       radial-gradient(circle var(--r) at calc(100% - var(--stub)) 0, #0000 98%, #000) top / 100% 51% no-repeat,

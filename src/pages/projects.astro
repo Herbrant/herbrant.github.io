@@ -9,7 +9,7 @@ import Layout from "../layouts/Layout.astro";
   <PageHead title="Projects" />
   <div class="wrap list">
     {projects.map((p) => (
-      <article class={p.art}>
+      <article class:list={["plate", p.art]}>
         <div>
           <h2 class="display">{p.name}</h2>
           <p class="body">{p.body}</p>

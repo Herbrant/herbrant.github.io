@@ -21,7 +21,7 @@ import Layout from "../layouts/Layout.astro";
   ul { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
   li { display: grid; grid-template: auto 1fr / 1fr auto; gap: 20px 48px; padding-top: 28px; border-top: 2px solid; }
   h2 { font-size: clamp(2.4rem, 4.8vw, 4rem); line-height: 0.9; }
-  h2 span { background: linear-gradient(var(--orange), var(--orange)) left 82% / 100% 34% no-repeat; animation: mark linear backwards; animation-timeline: view(); animation-range: entry 60% cover 35%; }
+  h2 span { background: linear-gradient(var(--mark), var(--mark)) left 82% / 100% 34% no-repeat; animation: mark linear backwards; animation-timeline: view(); animation-range: entry 60% cover 35%; }
   @keyframes mark { from { background-size: 0 34%; } }
   .body { max-width: 36rem; font-size: var(--text-body); }
   .disc { position: relative; grid-column: 2; grid-row: 1 / span 2; display: grid; place-items: center; width: clamp(96px, 11vw, 144px); aspect-ratio: 1; border-radius: 50%; background: var(--sun); font-size: clamp(2.8rem, 5vw, 4.25rem); line-height: 1; }

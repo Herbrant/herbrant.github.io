@@ -47,13 +47,13 @@ const counts: Record<string, number> = {
 
 <style>
   .printer { width: 100%; max-width: 430px; margin-inline: auto; }
-  .slot { position: relative; z-index: 1; height: 28px; padding: 12px 20px 0; border-radius: 8px; background: var(--ink); }
+  .slot { position: relative; z-index: 1; height: 28px; padding: 12px 20px 0; border-radius: 8px; background: var(--fg); }
   .slot div { height: 6px; border-radius: 9px; background: var(--night); }
   .feed { overflow: hidden; margin-top: -8px; padding: 0 12px 32px; }
   .paper {
     --z: 9px;
     padding: 44px 28px 48px;
-    background: var(--thermal);
+    background: var(--card);
     transform: rotate(0.8deg);
     transform-origin: top;
     mask:
@@ -64,11 +64,12 @@ const counts: Record<string, number> = {
   .printing .paper { animation: print 2.2s cubic-bezier(0.5, 0, 0.25, 1); }
   @keyframes print { from { transform: translateY(-101%); } }
   .name { font-size: 1.75rem; line-height: 1; text-align: center; }
-  hr { margin: 24px 0; border: 0; border-top: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
+  hr { margin: 24px 0; border: 0; border-top: 2px dashed color-mix(in srgb, var(--fg) 35%, transparent); }
   li a { position: relative; display: flex; align-items: baseline; gap: 8px; padding: 8px; font-size: 0.875rem; }
-  li a::before { content: ""; position: absolute; inset: 0; border-radius: 3px; background: var(--orange); opacity: 0.8; transform: skewX(-6deg) scaleX(0); transform-origin: left; transition: transform var(--slow) var(--ease); }
+  li a::before { content: ""; position: absolute; inset: 0; border-radius: 3px; background: color-mix(in srgb, var(--orange) 80%, var(--thermal)); transform: skewX(-6deg) scaleX(0); transform-origin: left; transition: transform var(--slow) var(--ease); }
+  li a:hover, li a:focus-visible { color: var(--ink); }
   li a:hover::before, li a:focus-visible::before { transform: skewX(-6deg) scaleX(1); }
   li a > * { position: relative; }
-  i { flex: 1; border-bottom: 2px dotted color-mix(in srgb, var(--ink) 35%, transparent); }
+  i { flex: 1; border-bottom: 2px dotted color-mix(in srgb, var(--fg) 35%, transparent); }
   b { font-weight: 600; }
 </style>

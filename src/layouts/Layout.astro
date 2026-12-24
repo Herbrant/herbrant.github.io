@@ -6,6 +6,7 @@ import "@fontsource-variable/martian-mono/standard";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
+import ThemeScript from "../components/ThemeScript.astro";
 import { site } from "../data/site";
 
 interface Props {
@@ -37,7 +38,9 @@ const jsonLd = {
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.name} />
-    <meta name="theme-color" content="#e8ecec" />
+    <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e8ecec" />
+    <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#0f1442" />
+    <ThemeScript />
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />

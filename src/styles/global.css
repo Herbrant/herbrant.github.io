@@ -1,14 +1,21 @@
 /* Riso print world, after nightshift-astro-template (MIT, see licenses/):
-   every colour is an ink or the paper, and overlapping inks multiply. */
+   every colour is an ink or the paper, and overlapping inks multiply.
+   The inks never change; the roles below them swap between light and dark. */
 :root {
+  color-scheme: light dark;
   --paper: #e8ecec;
   --ink: #151b5b;
-  --ink-soft: color-mix(in srgb, var(--ink) 82%, transparent);
   --blue: #2c4be0;
   --night: #0f1442;
   --orange: #ff5a1f;
   --sun: #ffc93c;
   --thermal: #fbfbf7;
+  --bg: light-dark(var(--paper), var(--night));
+  --fg: light-dark(var(--ink), var(--paper));
+  --ink-soft: color-mix(in srgb, var(--fg) 82%, transparent);
+  --card: light-dark(var(--thermal), #1d2466);
+  --shade: light-dark(var(--night), #080b2e);
+  --mark: light-dark(var(--orange), var(--blue));
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   /* Two speeds: feedback, and things that travel. */
   --fast: 0.16s;
@@ -19,6 +26,13 @@
   --text-body: 1rem;
   --text-lead: 1.125rem;
 }
+/* ThemeScript sets data-theme when the reader picks a theme; otherwise the system decides. */
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+@media print { :root:root[data-theme], :root { color-scheme: light; } }
+
+/* Orange, yellow and blue panels are printed the same in both themes. */
+.plate { --fg: var(--ink); --bg: var(--paper); color: var(--fg); }
 
 *, *::before, *::after { box-sizing: border-box; }
 * { margin: 0; }
@@ -27,14 +41,14 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 
 html {
-  background: var(--paper);
-  scrollbar-color: var(--ink) var(--paper);
+  background: var(--bg);
+  scrollbar-color: var(--fg) var(--bg);
   -webkit-text-size-adjust: 100%;
 }
 body {
   min-height: 100vh;
   overflow-x: clip;
-  color: var(--ink);
+  color: var(--fg);
   font: 400 var(--text-body)/1.55 "Schibsted Grotesk Variable", ui-sans-serif, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -61,7 +75,7 @@ body {
 }
 
 /* The slipped plate: a blue copy sits under the orange one and slides out on hover. */
-.btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; height: 52px; padding-inline: 28px; border-radius: 99px; font-weight: 600; transition: transform var(--slow) var(--ease); }
+.btn { position: relative; isolation: isolate; display: inline-flex; align-items: center; height: 52px; padding-inline: 28px; border-radius: 99px; color: var(--ink); font-weight: 600; transition: transform var(--slow) var(--ease); }
 .btn::before, .btn::after { content: ""; position: absolute; inset: 0; border-radius: inherit; transition: transform var(--slow) var(--ease); }
 .btn::after { z-index: -1; background: var(--orange); }
 .btn::before { z-index: -2; background: var(--blue); }
@@ -70,7 +84,7 @@ body {
 .btn:active, .btn:active::before { transform: translate(1px, 1px); }
 
 .btn-line { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 20px; border: 2px solid; border-radius: 99px; font-size: var(--text-ui); font-weight: 600; transition: background-color var(--fast), color var(--fast); }
-.btn-line:hover { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn-line:hover { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 
 /* Underline that draws in on hover. */
 .slide { background: linear-gradient(currentColor, currentColor) left bottom / 0 2px no-repeat; transition: background-size var(--slow) var(--ease); }
@@ -78,7 +92,7 @@ body {
 
 /* Running text links: an orange marker that fills the line on hover. */
 .prose a { font-weight: 600; background: linear-gradient(var(--orange), var(--orange)) left bottom / 100% 3px no-repeat; transition: background-size var(--fast) var(--ease); overflow-wrap: anywhere; }
-.prose a:hover { background-size: 100% 100%; }
+.prose a:hover { background-size: 100% 100%; color: var(--ink); }
 .prose p + p, .article :is(ul, ol) + p { margin-top: 20px; }
 
 /* Long-form Markdown: the privacy page and blog posts. */
@@ -91,15 +105,15 @@ body {
 .article ol { padding-left: 24px; list-style: decimal; }
 .article ol > li { padding-left: 4px; }
 .article li::marker { font-weight: 600; }
-.article hr { margin-block: 40px 24px; border: 0; border-top: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
+.article hr { margin-block: 40px 24px; border: 0; border-top: 2px dashed color-mix(in srgb, var(--fg) 35%, transparent); }
 .article :is(pre, table, blockquote, .katex-display) { margin-block: 24px; }
 .article :is(pre, table, .katex-display) { max-width: 100%; overflow-x: auto; }
 .article code { font-family: "Martian Mono Variable", ui-monospace, monospace; font-stretch: 87.5%; font-size: 0.85em; }
-.article :not(pre) > code { padding: 2px 6px; border-radius: 4px; background: var(--thermal); overflow-wrap: anywhere; }
+.article :not(pre) > code { padding: 2px 6px; border-radius: 4px; background: var(--card); overflow-wrap: anywhere; }
 .article pre { padding: 20px 24px; border-radius: 12px; line-height: 1.7; }
-.article pre.astro-code { background-color: var(--night) !important; }
+.article pre.astro-code { background-color: var(--shade) !important; }
 .article table { display: block; border-collapse: collapse; }
-.article :is(th, td) { padding: 8px 24px 8px 0; border-bottom: 2px solid color-mix(in srgb, var(--ink) 20%, transparent); text-align: left; }
+.article :is(th, td) { padding: 8px 24px 8px 0; border-bottom: 2px solid color-mix(in srgb, var(--fg) 20%, transparent); text-align: left; }
 .article th { border-color: currentColor; }
 .article blockquote { padding-left: 20px; border-left: 4px solid var(--orange); }
 .article img { height: auto; border-radius: 12px; }
@@ -119,7 +133,7 @@ html:not([data-lang="it"]) [data-alt][lang="it"], html[data-lang="it"] [data-alt
 .display > .line > span { display: block; animation: rise 1s var(--ease) 0.1s backwards; }
 @keyframes rise { from { transform: translateY(108%); } }
 
-.skip { position: absolute; left: 20px; top: -60px; z-index: 80; padding: 8px 16px; background: var(--ink); color: var(--paper); border-radius: 0 0 8px 8px; }
+.skip { position: absolute; left: 20px; top: -60px; z-index: 80; padding: 8px 16px; background: var(--fg); color: var(--bg); border-radius: 0 0 8px 8px; }
 .skip:focus { top: 0; }
 
 @view-transition { navigation: auto; }

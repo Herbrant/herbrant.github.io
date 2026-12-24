@@ -25,7 +25,7 @@ Pushing to `main` builds the site and publishes it to the `gh-pages` branch.
 | Home page text | `src/pages/index.astro` |
 | Privacy policy | `src/content/privacy.md` |
 | CV and slides (PDF) | `public/resume/`, `public/teaching/` |
-| Colours and shared styles | `src/styles/global.css` |
+| Colours (light and dark) and shared styles | `src/styles/global.css` |
 
 ## Writing a blog post
 
