@@ -1,0 +1,12 @@
+---
+// Picks the language before anything is painted: ?lang= first, then the browser's preferences, then English.
+// global.css hides the other version of every [data-alt] element.
+---
+
+<script is:inline>
+  {
+    const wanted = [new URLSearchParams(location.search).get("lang"), ...navigator.languages];
+    document.documentElement.dataset.lang =
+      wanted.map((l) => (l || "").slice(0, 2).toLowerCase()).find((l) => l === "it" || l === "en") || "en";
+  }
+</script>

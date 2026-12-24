@@ -6,15 +6,5 @@ import Layout from "../layouts/Layout.astro";
 
 <Layout title="Privacy">
   <PageHead title="Privacy" />
-  <div class="wrap"><div class="prose text"><Content /></div></div>
+  <div class="wrap"><div class="prose article"><Content /></div></div>
 </Layout>
-
-<style>
-  .text { max-width: 46rem; }
-  .text :global(h2) { margin: 64px 0 20px; padding-top: 20px; border-top: 2px solid; font: 800 clamp(1.6rem, 2.4vw, 2.1rem) / 0.95 "Big Shoulders Display Variable", sans-serif; text-transform: uppercase; }
-  .text :global(ul) { display: grid; gap: 12px; margin-block: 20px; }
-  .text :global(li) { position: relative; padding-left: 24px; }
-  .text :global(li)::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; border-radius: 2px; background: var(--orange); }
-  .text :global(ul + p) { margin-top: 20px; }
-  .text :global(hr) { margin-block: 40px 24px; border: 0; border-top: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
-</style>

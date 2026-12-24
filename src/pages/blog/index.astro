@@ -1,0 +1,44 @@
+---
+import LangScript from "../../components/LangScript.astro";
+import PageHead from "../../components/PageHead.astro";
+import Layout from "../../layouts/Layout.astro";
+import { formatDate, getPosts } from "../../lib/blog";
+
+const posts = await getPosts();
+---
+
+<Layout title="Blog">
+  <LangScript slot="head" />
+  <PageHead title="Blog" />
+  <div class="wrap">
+    {posts.length === 0 && <p class="empty">No posts yet.</p>}
+    <ul>
+      {posts.map(({ href, versions }) => (
+        <li>
+          {versions.map(({ lang, entry: { data } }) => (
+            <article lang={lang} data-alt={versions.length > 1 || undefined}>
+              <p class="mono"><time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, lang)}</time>{data.draft && " · draft"}</p>
+              <div>
+                <h2><a class="link" href={href}>{data.title}</a></h2>
+                <p class="description">{data.description}</p>
+              </div>
+            </article>
+          ))}
+        </li>
+      ))}
+    </ul>
+  </div>
+</Layout>
+
+<style>
+  .empty { font-size: var(--text-lead); }
+  li { border-top: 2px solid; }
+  article { display: grid; grid-template-columns: 200px 1fr; gap: 8px 24px; padding-block: 24px 36px; }
+  .mono { padding-top: 6px; color: var(--ink-soft); }
+  h2 { font-family: "Big Shoulders Display Variable", sans-serif; font-weight: 800; font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.18; text-wrap: balance; }
+  .description { max-width: 46rem; margin-top: 12px; }
+  @media (max-width: 640px) {
+    article { grid-template-columns: 1fr; }
+    .mono { padding-top: 0; }
+  }
+</style>

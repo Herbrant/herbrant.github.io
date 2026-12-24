@@ -8,6 +8,7 @@ export const nav = [
   { href: "/teaching/", label: "Teaching" },
   { href: "/resume/", label: "Resume" },
   { href: "/projects/", label: "Projects" },
+  { href: "/blog/", label: "Blog" },
   { href: "/hobbies/", label: "Human stuff" },
 ];
 

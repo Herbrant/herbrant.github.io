@@ -12,8 +12,9 @@ interface Props {
   title?: string;
   description?: string;
   noindex?: boolean;
+  lang?: "en" | "it";
 }
-const { title, description = site.description, noindex = false } = Astro.props;
+const { title, description = site.description, noindex = false, lang = "en" } = Astro.props;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const jsonLd = {
@@ -29,7 +30,7 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -42,13 +43,14 @@ const jsonLd = {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} · Blog`} href="/rss.xml" />
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content="en" />
+    <meta property="og:locale" content={lang} />
     <meta name="twitter:card" content="summary" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <script
@@ -58,6 +60,7 @@ const jsonLd = {
       data-website-id="21d41578-c1b3-417d-b55a-7bd8c1b4aa9b"
       data-domains="herbrant.github.io"
       data-do-not-track="true"></script>
+    <slot name="head" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to main content</a>

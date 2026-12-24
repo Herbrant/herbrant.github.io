@@ -1,0 +1,57 @@
+---
+import "katex/dist/katex.min.css";
+import { render } from "astro:content";
+import LangScript from "../../components/LangScript.astro";
+import PageHead from "../../components/PageHead.astro";
+import { site } from "../../data/site";
+import Layout from "../../layouts/Layout.astro";
+import { formatDate, getPosts, type Post } from "../../lib/blog";
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+
+const { post } = Astro.props as { post: Post };
+const versions = await Promise.all(
+  post.versions.map(async ({ lang, entry }) => ({ lang, data: entry.data, Content: (await render(entry)).Content })),
+);
+const { lang: defaultLang, data: main } = versions[0];
+const both = versions.length > 1;
+---
+
+<Layout title={main.title} description={main.description} lang={defaultLang}>
+  {both && <LangScript slot="head" />}
+  {versions.map(({ lang, data, Content }) => (
+    <article lang={lang} data-alt={both || undefined} data-title={`${data.title} · ${site.name}`}>
+      <PageHead title={data.title} long>
+        <p class="mono meta">
+          <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date, lang)}</time>
+          {data.draft && <span>draft</span>}
+          {both && (lang === "en"
+            ? <a class="link switch" href="?lang=it" lang="it" hreflang="it">Leggi in italiano</a>
+            : <a class="link switch" href="?lang=en" lang="en" hreflang="en">Read in English</a>)}
+        </p>
+      </PageHead>
+      <div class="wrap"><div class="prose article"><Content /></div></div>
+    </article>
+  ))}
+  {both && (
+    <script is:inline>
+      {
+        // Drops the version that is not being read, so heading and footnote anchors stay unique.
+        const root = document.documentElement;
+        document.querySelectorAll("article[data-alt]").forEach((article) => {
+          if (article.lang !== root.dataset.lang) return article.remove();
+          root.lang = article.lang;
+          document.title = article.dataset.title;
+        });
+      }
+    </script>
+  )}
+</Layout>
+
+<style>
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-top: 24px; }
+  /* Switching needs JavaScript, which is also what sets data-lang. */
+  :global(html:not([data-lang])) .switch { display: none; }
+</style>

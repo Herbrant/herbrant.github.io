@@ -79,15 +79,44 @@ body {
 /* Running text links: an orange marker that fills the line on hover. */
 .prose a { font-weight: 600; background: linear-gradient(var(--orange), var(--orange)) left bottom / 100% 3px no-repeat; transition: background-size var(--fast) var(--ease); overflow-wrap: anywhere; }
 .prose a:hover { background-size: 100% 100%; }
-.prose p + p { margin-top: 20px; }
+.prose p + p, .article :is(ul, ol) + p { margin-top: 20px; }
+
+/* Long-form Markdown: the privacy page and blog posts. */
+.article { max-width: 46rem; }
+.article h2 { margin: 64px 0 20px; padding-top: 20px; border-top: 2px solid; font: 800 clamp(1.6rem, 2.4vw, 2.1rem) / 0.95 "Big Shoulders Display Variable", sans-serif; text-transform: uppercase; }
+.article h3 { margin: 40px 0 16px; font: 800 1.4rem / 1.1 "Big Shoulders Display Variable", sans-serif; }
+.article :is(ul, ol) { display: grid; gap: 12px; margin-block: 20px; }
+.article li { position: relative; min-width: 0; padding-left: 24px; }
+.article ul > li::before { content: ""; position: absolute; left: 0; top: 0.55em; width: 8px; height: 8px; border-radius: 2px; background: var(--orange); }
+.article ol { padding-left: 24px; list-style: decimal; }
+.article ol > li { padding-left: 4px; }
+.article li::marker { font-weight: 600; }
+.article hr { margin-block: 40px 24px; border: 0; border-top: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent); }
+.article :is(pre, table, blockquote, .katex-display) { margin-block: 24px; }
+.article :is(pre, table, .katex-display) { max-width: 100%; overflow-x: auto; }
+.article code { font-family: "Martian Mono Variable", ui-monospace, monospace; font-stretch: 87.5%; font-size: 0.85em; }
+.article :not(pre) > code { padding: 2px 6px; border-radius: 4px; background: var(--thermal); overflow-wrap: anywhere; }
+.article pre { padding: 20px 24px; border-radius: 12px; line-height: 1.7; }
+.article pre.astro-code { background-color: var(--night) !important; }
+.article table { display: block; border-collapse: collapse; }
+.article :is(th, td) { padding: 8px 24px 8px 0; border-bottom: 2px solid color-mix(in srgb, var(--ink) 20%, transparent); text-align: left; }
+.article th { border-color: currentColor; }
+.article blockquote { padding-left: 20px; border-left: 4px solid var(--orange); }
+.article img { height: auto; border-radius: 12px; }
+.article .katex-display { padding-block: 4px; }
+.article .footnotes { margin-top: 64px; padding-top: 4px; border-top: 2px solid; font-size: var(--text-sm); }
+.article .sr-only { position: absolute; width: 1px; height: 1px; margin: 0; padding: 0; border: 0; overflow: hidden; clip-path: inset(50%); }
+
+/* Content in two languages: LangScript sets data-lang, English is the default. */
+html:not([data-lang="it"]) [data-alt][lang="it"], html[data-lang="it"] [data-alt][lang="en"] { display: none; }
 
 /* Links outside running text: always underlined, thicker on hover. */
 .link { text-decoration: underline 2px var(--link, var(--orange)); text-underline-offset: 0.2em; }
 .link:hover { text-decoration-thickness: 4px; }
 
 /* Headline lines rise out of their own baseline. */
-.line { display: block; overflow: hidden; padding-block: 0.06em 0.04em; margin-top: -0.06em; }
-.line > span { display: block; animation: rise 1s var(--ease) 0.1s backwards; }
+.display > .line { display: block; overflow: hidden; padding-block: 0.06em 0.04em; margin-top: -0.06em; }
+.display > .line > span { display: block; animation: rise 1s var(--ease) 0.1s backwards; }
 @keyframes rise { from { transform: translateY(108%); } }
 
 .skip { position: absolute; left: 20px; top: -60px; z-index: 80; padding: 8px 16px; background: var(--ink); color: var(--paper); border-radius: 0 0 8px 8px; }

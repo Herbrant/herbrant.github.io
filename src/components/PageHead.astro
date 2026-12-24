@@ -1,16 +1,19 @@
 ---
 interface Props {
   title: string;
+  /** Smaller type, for titles that are whole sentences. */
+  long?: boolean;
 }
-const { title } = Astro.props;
+const { title, long = false } = Astro.props;
 ---
 
 <header class="wrap">
-  <h1 class="display"><span class="line"><span>{title}</span></span></h1>
+  <h1 class:list={["display", { long }]}><span class="line"><span>{title}</span></span></h1>
   <slot />
 </header>
 
 <style>
   header { padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3rem); }
   h1 { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.84; }
+  .long { max-width: 60rem; font-size: clamp(2.25rem, 5vw, 4rem); line-height: 0.95; text-wrap: balance; overflow-wrap: break-word; }
 </style>
