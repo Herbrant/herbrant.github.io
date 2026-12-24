@@ -1,7 +1,9 @@
 ---
-import { nav, site } from "../data/site";
+import { site } from "../data/site";
+import { getNav } from "../lib/blog";
 import Penguin from "./Penguin.astro";
 
+const nav = await getNav();
 const here = Astro.url.pathname.replace(/\/?$/, "/");
 const current = (href: string) => (here === href ? "page" : here.startsWith(href) ? "true" : undefined);
 ---

@@ -40,6 +40,8 @@ draft: true # optional: visible with npm run dev, never published
 ---
 ```
 
+The Blog links (menu, home page, sitemap and RSS discovery) appear only once there is at least one published post.
+
 Start by copying `src/content/blog/example/`. Images go in the same folder: `![Description](./image.png)`. Formulas are LaTeX, `$...$` inline and `$$...$$` on their own lines; write `\$` for a literal dollar.
 
 ## Credits

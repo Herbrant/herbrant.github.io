@@ -8,6 +8,7 @@ import Footer from "../components/Footer.astro";
 import Header from "../components/Header.astro";
 import ThemeScript from "../components/ThemeScript.astro";
 import { site } from "../data/site";
+import { getPosts } from "../lib/blog";
 
 interface Props {
   title?: string;
@@ -16,6 +17,7 @@ interface Props {
   lang?: "en" | "it";
 }
 const { title, description = site.description, noindex = false, lang = "en" } = Astro.props;
+const hasPosts = (await getPosts()).length > 0;
 const fullTitle = title ? `${title} · ${site.name}` : site.name;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const jsonLd = {
@@ -46,7 +48,7 @@ const jsonLd = {
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="alternate" type="application/rss+xml" title={`${site.name} · Blog`} href="/rss.xml" />
+    {hasPosts && <link rel="alternate" type="application/rss+xml" title={`${site.name} · Blog`} href="/rss.xml" />}
     <link rel="manifest" href="/site.webmanifest" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={site.name} />

@@ -7,7 +7,7 @@ import { formatDate, getPosts } from "../../lib/blog";
 const posts = await getPosts();
 ---
 
-<Layout title="Blog">
+<Layout title="Blog" noindex={posts.length === 0}>
   <LangScript slot="head" />
   <PageHead title="Blog" />
   <div class="wrap">

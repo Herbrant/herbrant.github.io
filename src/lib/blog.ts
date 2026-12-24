@@ -1,4 +1,5 @@
 import { type CollectionEntry, getCollection } from "astro:content";
+import { nav } from "../data/site";
 
 export type Lang = "en" | "it";
 
@@ -27,6 +28,12 @@ export async function getPosts(): Promise<Post[]> {
   }
   const time = (p: Post) => p.versions[0].entry.data.date.getTime();
   return [...posts.values()].sort((a, b) => time(b) - time(a));
+}
+
+/** The site sections; the blog is listed only once it has something to read. */
+export async function getNav() {
+  const empty = (await getPosts()).length === 0;
+  return nav.filter((link) => !(empty && link.href === "/blog/"));
 }
 
 export const formatDate = (date: Date, lang: Lang) =>

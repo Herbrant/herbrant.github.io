@@ -1,8 +1,11 @@
 ---
 import { projects } from "../data/projects";
 import { research } from "../data/research";
-import { nav, site } from "../data/site";
+import { site } from "../data/site";
 import { teaching } from "../data/teaching";
+import { getNav } from "../lib/blog";
+
+const nav = await getNav();
 
 // Printed only where a count means something: papers, courses and projects.
 const counts: Record<string, number> = {
