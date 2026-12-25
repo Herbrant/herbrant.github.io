@@ -24,11 +24,11 @@ const { title, stub, stubNote, tone = "thermal" } = Astro.props;
 
 <style>
   .ticket {
-    --stub: 250px;
-    --r: 14px;
+    --stub: 240px;
+    --r: 10px;
     display: grid;
     grid-template-columns: minmax(0, 1fr) var(--stub);
-    border-radius: 20px;
+    border-radius: 16px;
     background: var(--card);
     /* Punches the two half-circles where the stub tears off. */
     mask:
@@ -36,18 +36,18 @@ const { title, stub, stubNote, tone = "thermal" } = Astro.props;
       radial-gradient(circle var(--r) at calc(100% - var(--stub)) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
   }
   .orange { background: var(--orange); --link: currentColor; }
-  .main { padding: 36px; }
-  h3 { font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 0.95; text-wrap: balance; }
+  .main { padding: 18px 24px; }
+  h3 { font-size: 1.6rem; line-height: 0.95; text-wrap: balance; }
   .stub { position: relative; }
-  .stub::before { content: ""; position: absolute; inset: 24px auto 24px -1px; border-left: 2px dashed currentColor; opacity: 0.4; }
-  .stub-in { height: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 20px; padding: 36px; }
-  .big { margin-top: auto; font-size: 2.6rem; line-height: 0.9; }
-  .stub .mono { font-size: 0.8125rem; }
+  .stub::before { content: ""; position: absolute; inset: 16px auto 16px -1px; border-left: 2px dashed currentColor; opacity: 0.4; }
+  .stub-in { height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 16px 24px; }
+  .big { font-size: 1.75rem; line-height: 0.9; }
   @media (max-width: 760px) {
     .ticket { grid-template-columns: 1fr; mask: none; }
-    .main { padding: 24px; }
-    .stub::before { inset: 0 24px auto; border-left: 0; border-top: 2px dashed currentColor; }
-    .stub-in { flex-direction: row-reverse; align-items: baseline; padding: 20px 24px 24px; }
-    .big { margin: 0; font-size: 2.1rem; }
+    .main { padding: 18px 20px 14px; }
+    h3 { font-size: 1.5rem; }
+    .stub::before { inset: 0 20px auto; border-left: 0; border-top: 2px dashed currentColor; }
+    .stub-in { flex-direction: row-reverse; justify-content: space-between; align-items: baseline; padding: 12px 20px 14px; }
+    .big { font-size: 1.5rem; }
   }
 </style>

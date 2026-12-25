@@ -13,7 +13,8 @@ const { title, long = false } = Astro.props;
 </header>
 
 <style>
-  header { padding-block: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 4vw, 3rem); }
-  h1 { font-size: clamp(3rem, 8vw, 6.5rem); line-height: 0.84; }
-  .long { max-width: 60rem; font-size: clamp(2.25rem, 5vw, 4rem); line-height: 0.95; text-wrap: balance; overflow-wrap: break-word; }
+  header { padding-block: 16px 20px; }
+  h1 { font-size: clamp(2.5rem, 7vw, 4rem); line-height: 0.84; }
+  .long { max-width: 60rem; font-size: clamp(2rem, 5vw, 3rem); line-height: 0.95; text-wrap: balance; overflow-wrap: break-word; }
+  @media (min-width: 901px) { header { padding-block: 12px 28px; } }
 </style>

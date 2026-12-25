@@ -34,7 +34,7 @@ import Layout from "../layouts/Layout.astro";
         </div>
       ))}
     </div>
-    <div class="city"><Skyline lit={0.45} /></div>
+    <div class="city"><Skyline lit={0.45} /><Skyline lit={0.45} class="again" /></div>
   </section>
 
   <section class="wrap education">
@@ -51,29 +51,40 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 
 <style>
-  .cv { margin-top: 28px; font-size: var(--text-lead); }
+  .cv { margin-top: 12px; }
   .night { --building: #080b2e; --window-off: #1a2060; position: relative; overflow: hidden; background: linear-gradient(var(--night) 72%, var(--blue)); color: var(--paper); }
   /* Stars stay around the title, clear of the smaller text. */
-  .sky { position: absolute; inset: 0 0 auto; height: 340px; }
-  .inner { position: relative; padding-block: clamp(4rem, 8vw, 7rem) 3rem; }
-  .company { display: grid; grid-template-columns: 1fr 2.6fr; gap: 16px 48px; margin-top: clamp(2.5rem, 5vw, 4rem); }
-  h3 { padding-top: 20px; font-size: var(--text-lead); font-weight: 600; line-height: 1.25; }
-  li { display: grid; grid-template-columns: 250px 1fr; gap: 8px 24px; padding-block: 24px 32px; border-top: 2px solid rgb(232 236 236 / 0.3); }
-  .dates { font-size: 2.6rem; line-height: 0.85; color: var(--orange); white-space: nowrap; }
+  .sky { position: absolute; inset: 0 0 auto; height: 88px; }
+  .inner { position: relative; padding-block: 40px 8px; }
+  .company { display: grid; grid-template-columns: 270px 1fr; gap: 32px; margin-top: 20px; }
+  h3 { padding-top: 12px; font-size: var(--text-body); font-weight: 600; line-height: 1.25; }
+  li { display: grid; grid-template-columns: 150px 1fr; gap: 6px 24px; padding-block: 12px 14px; border-top: 2px solid rgb(232 236 236 / 0.3); }
+  .dates { font-size: 1.75rem; line-height: 0.85; color: var(--orange); white-space: nowrap; }
   li:first-child { border-color: var(--orange); }
-  h4 { font-size: clamp(1.5rem, 2.2vw, 1.9rem); font-weight: 800; line-height: 0.95; margin-bottom: 8px; }
-  .mono { margin-top: 4px; opacity: 0.8; }
-  .city { position: relative; aspect-ratio: 1200 / 360; min-height: 190px; width: 100%; }
-  .education { padding-top: clamp(4rem, 8vw, 7rem); }
-  .education ul { display: grid; gap: 20px; margin-top: 40px; }
-  .field { margin-top: 12px; font-size: var(--text-lead); font-weight: 600; }
-  .uni { margin-top: 8px; }
-  @media (max-width: 1000px) {
-    .company { grid-template-columns: 1fr; }
-    .sky { height: 210px; }
+  /* The place goes to the end of the line instead of taking its own. */
+  li > div { display: grid; grid-template-columns: 1fr auto; column-gap: 24px; align-items: baseline; }
+  h4 { font-size: 1.5rem; font-weight: 800; line-height: 0.95; }
+  li > div > p:not(.mono) { grid-column: 1; margin-top: 4px; font-size: var(--text-ui); }
+  .mono { grid-area: 1 / 2; opacity: 0.8; }
+  /* Two half-size cities side by side, the second one mirrored, to halve the height. */
+  .city { display: grid; grid-template-columns: 1fr 1fr; position: relative; aspect-ratio: 2400 / 360; width: 100%; }
+  .city :global(.again) { transform: scaleX(-1); }
+  .education { padding-top: 40px; }
+  .education ul { display: grid; gap: 12px; margin-top: 16px; }
+  .field { margin-top: 4px; font-weight: 600; }
+  .uni { margin-top: 2px; font-size: var(--text-ui); }
+  @media (max-width: 900px) {
+    .company { grid-template-columns: 1fr; gap: 10px; }
   }
   @media (max-width: 640px) {
+    .city { grid-template-columns: 1fr; aspect-ratio: 1200 / 360; }
+    .city :global(.again) { display: none; }
+    .inner { padding-top: 32px; }
     li { grid-template-columns: 1fr; }
-    .dates { font-size: 2rem; }
+    li > div { column-gap: 16px; }
+    li > div > p:not(.mono) { grid-column: 1 / -1; }
+    .dates { font-size: 1.4rem; }
+    h4 { font-size: 1.35rem; }
+    .education { padding-top: 32px; }
   }
 </style>

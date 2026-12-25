@@ -18,9 +18,9 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 
 <style>
-  ul { display: grid; gap: clamp(2.5rem, 5vw, 4rem); }
-  li { display: grid; grid-template: auto 1fr / 1fr auto; gap: 20px 48px; padding-top: 28px; border-top: 2px solid; }
-  h2 { font-size: clamp(2.4rem, 4.8vw, 4rem); line-height: 0.9; }
+  ul { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem); }
+  li { display: grid; grid-template: auto 1fr / 1fr auto; gap: 20px 48px; padding-top: 20px; border-top: 2px solid; }
+  h2 { font-size: clamp(1.85rem, 4vw, 2.25rem); line-height: 0.9; }
   h2 span { background: linear-gradient(var(--mark), var(--mark)) left 82% / 100% 34% no-repeat; animation: mark linear backwards; animation-timeline: view(); animation-range: entry 60% cover 35%; }
   @keyframes mark { from { background-size: 0 34%; } }
   .body { max-width: 36rem; font-size: var(--text-body); }
@@ -28,8 +28,8 @@ import Layout from "../layouts/Layout.astro";
   li:nth-child(2) .disc { background: var(--orange); }
   li:nth-child(3) .disc { background: var(--blue); }
   @media (max-width: 760px) {
-    li { grid-template: auto auto / minmax(0, 1fr) auto; align-items: center; gap: 16px 20px; }
+    li { grid-template: auto auto / minmax(0, 1fr) auto; align-items: center; gap: 10px 20px; }
     .body { grid-column: 1 / -1; grid-row: 2; }
-    .disc { grid-row: 1; width: 72px; font-size: 2.1rem; }
+    .disc { grid-row: 1; width: 56px; font-size: 1.65rem; }
   }
 </style>

@@ -27,17 +27,20 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 
 <style>
-  .list { display: grid; gap: 24px; }
-  article { --link: currentColor; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 40px 56px; padding: clamp(28px, 5vw, 64px); border-radius: 28px; }
+  .list { display: grid; gap: 16px; }
+  article { --link: currentColor; display: grid; grid-template-columns: 1fr 210px; align-items: center; gap: 48px; padding: 24px 40px; border-radius: 22px; }
   .lab { background: var(--blue); color: var(--paper); }
   .marks { background: var(--orange); }
   .graph { background: var(--sun); }
-  h2 { font-size: clamp(2.4rem, 4.8vw, 4rem); line-height: 0.9; }
-  .body { max-width: 38rem; margin-top: 24px; font-size: var(--text-body); }
-  .mono { margin-top: 24px; }
-  .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  @media (max-width: 900px) {
-    article { grid-template-columns: 1fr; gap: 28px; padding-block: 28px; }
-    article :global(svg) { max-width: 200px; }
+  h2 { font-size: clamp(1.85rem, 4vw, 2.25rem); line-height: 0.9; }
+  .body { max-width: 46rem; margin-top: 12px; font-size: var(--text-ui); line-height: 1.5; }
+  .mono { margin-top: 12px; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  @media (min-width: 901px) { .btn-line { min-height: 36px; padding-block: 4px; } }
+  /* On small screens the drawing shrinks into the corner, next to the name. */
+  @media (max-width: 700px) {
+    article { position: relative; grid-template-columns: minmax(0, 1fr); padding: 18px 20px 20px; border-radius: 20px; }
+    h2 { display: flex; align-items: center; min-height: 78px; padding-right: 100px; }
+    article :global(svg) { position: absolute; top: 18px; right: 20px; width: 92px; }
   }
 </style>

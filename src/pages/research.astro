@@ -30,17 +30,18 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 
 <style>
-  section { margin-bottom: clamp(4rem, 8vw, 7rem); }
-  h2 { margin-bottom: 32px; }
+  section { margin-bottom: 48px; }
+  h2 { margin-bottom: 16px; }
   /* The gap between two groups is where the original page had its rule. */
-  ul + ul { margin-top: clamp(3.5rem, 6vw, 5.5rem); }
-  li { display: grid; grid-template-columns: 120px 1fr; gap: 8px 24px; padding-block: 24px 36px; border-top: 2px solid; }
-  .year { padding-top: 4px; font-size: 1.4rem; font-weight: 800; line-height: 1.15; }
-  h3 { font-family: "Big Shoulders Display Variable", sans-serif; font-weight: 800; font-size: clamp(1.4rem, 2.2vw, 1.85rem); line-height: 1.18; text-wrap: balance; }
-  .authors { margin-top: 12px; }
+  ul + ul { margin-top: 40px; }
+  li { display: grid; grid-template-columns: 120px 1fr; gap: 4px 24px; padding-block: 14px 20px; border-top: 2px solid; }
+  .year { padding-top: 4px; font-size: 1.25rem; font-weight: 800; line-height: 1.15; }
+  h3 { font-family: "Big Shoulders Display Variable", sans-serif; font-weight: 800; font-size: 1.4rem; line-height: 1.18; text-wrap: balance; }
+  .authors { margin-top: 6px; font-size: var(--text-ui); }
   .mono { margin-top: 4px; color: var(--ink-soft); }
   @media (max-width: 640px) {
-    li { grid-template-columns: 1fr; }
-    .year { padding-top: 0; }
+    li { grid-template-columns: 1fr; padding-block: 12px 16px; }
+    .year { padding-top: 0; font-size: 1.1rem; }
+    h3 { font-size: 1.3rem; }
   }
 </style>
