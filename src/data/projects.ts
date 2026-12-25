@@ -9,7 +9,7 @@ const francesco: Author = { name: "Francesco Migliaro", href: "https://pur2all.g
 
 export interface Project {
   name: string;
-  art: "lab" | "marks" | "graph";
+  art: "lab" | "marks" | "graph" | "editor" | "mail";
   body: string;
   authors: Author[];
   links?: { label: string; href: string }[];
@@ -37,6 +37,26 @@ export const projects: Project[] = [
     links: [
       { label: "Website", href: "https://implicrypt.github.io" },
       { label: "GitHub Repository", href: "https://github.com/ImpliCrypt/implicrypt.github.io" },
+    ],
+  },
+  {
+    name: "TeXoria",
+    art: "editor",
+    body: "TeXoria is a fast, native LaTeX editor for macOS, Windows and Linux, written in Rust. The PDF preview updates as you type, and SyncTeX links each point in the source to the matching spot in the PDF, and back. It also includes smart completion, spell checking, Git integration and offline work on Overleaf projects.",
+    authors: [davide],
+    links: [
+      { label: "Website", href: "https://herbrant.github.io/TeXoria/" },
+      { label: "GitHub Repository", href: "https://github.com/Herbrant/TeXoria" },
+    ],
+  },
+  {
+    name: "PostTheDoc",
+    art: "mail",
+    body: "PostTheDoc is a free service that sends email notifications about new academic job calls in Italian universities and research institutes. Subscribers choose the positions, fields and locations they are interested in. Every morning it checks the calls published on the Ministry of University and Research portal, and it sends a single digest only when something matches.",
+    authors: [davide],
+    links: [
+      { label: "Website", href: "https://postthedoc.it" },
+      { label: "GitHub Repository", href: "https://github.com/Herbrant/PostTheDoc" },
     ],
   },
 ];

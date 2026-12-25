@@ -19,6 +19,16 @@ const edges = [
   [2, 3],
 ].map(([a, b]) => ({ x1: nodes[a].x, y1: nodes[a].y + 28, x2: nodes[b].x, y2: nodes[b].y - 42 }));
 const rows = [130, 96, 150, 112, 138, 90];
+// LaTeX source on the left of the TeXoria window: indent, width and whether the line is a command.
+const source = [
+  { x: 0, w: 96, cmd: true },
+  { x: 0, w: 72, cmd: true },
+  { x: 16, w: 112 },
+  { x: 16, w: 88 },
+  { x: 16, w: 104 },
+  { x: 16, w: 60, cmd: true },
+  { x: 0, w: 84, cmd: true },
+];
 ---
 
 <svg viewBox="0 0 400 340" aria-hidden="true">
@@ -36,6 +46,32 @@ const rows = [130, 96, 150, 112, 138, 90];
         </g>
       ))}
     </>
+  )}
+  {art === "editor" && (
+    <>
+      <rect x="20" y="40" width="360" height="260" rx="12" fill="var(--night)" />
+      {["var(--orange)", "var(--sun)", "var(--thermal)"].map((fill, i) => <circle cx={42 + i * 20} cy="60" r="6" fill={fill} />)}
+      {source.map((l, i) => <rect x={40 + l.x} y={96 + i * 27} width={l.w} height="11" rx="3" fill={l.cmd ? "var(--orange)" : "var(--paper)"} />)}
+      <rect x="122" y="227" width="5" height="19" fill="var(--sun)" />
+      <path d="M200 80h180v208a12 12 0 0 1-12 12H200z" fill="#1d2466" />
+      <rect x="220" y="96" width="140" height="188" rx="4" fill="var(--thermal)" />
+      <rect x="250" y="112" width="80" height="12" rx="3" fill="var(--ink)" />
+      {[138, 152, 166].map((y, i) => <rect x="236" y={y} width={i === 2 ? 72 : 108} height="6" rx="2" fill="color-mix(in srgb, var(--ink) 35%, transparent)" />)}
+      <text class="mono" x="290" y="202" text-anchor="middle" dominant-baseline="central" fill="var(--ink)">∑ xⁱ</text>
+      {[230, 244, 258].map((y, i) => <rect x="236" y={y} width={i === 2 ? 56 : 108} height="6" rx="2" fill="color-mix(in srgb, var(--ink) 35%, transparent)" />)}
+    </>
+  )}
+  {art === "mail" && (
+    <g transform="rotate(-4 200 170)">
+      <rect x="50" y="130" width="300" height="180" rx="10" fill="var(--blue)" transform="translate(9 9)" />
+      <path d="M50 140L200 36L350 140V200H50z" fill="var(--night)" />
+      <rect x="86" y="24" width="228" height="220" rx="6" fill="var(--thermal)" />
+      <rect x="106" y="46" width="120" height="16" rx="3" fill="var(--ink)" />
+      {[78, 98, 118].map((y, i) => <rect x="106" y={y} width={[188, 160, 176][i]} height="8" rx="2" fill="color-mix(in srgb, var(--ink) 25%, transparent)" />)}
+      <circle cx="282" cy="54" r="14" fill="var(--blue)" />
+      <path d="M50 140L200 236L350 140V300a10 10 0 0 1-10 10H60a10 10 0 0 1-10-10z" fill="var(--sun)" />
+      <path d="M54 306L166 214M346 306L234 214" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" />
+    </g>
   )}
   {art === "lab"
     ? screens.map((s) => (
