@@ -30,7 +30,7 @@ export const experience: { company: string; href: string; roles: Role[] }[] = [
   },
   {
     company: "Istituto Polivalente Valdisavoia",
-    href: "https://www.sendata.io",
+    href: "https://www.valdisavoia.it",
     roles: [{ role: "High School Teacher", topic: "Systems and Networks", dates: "2021", location: "Catania, Italy" }],
   },
   {
