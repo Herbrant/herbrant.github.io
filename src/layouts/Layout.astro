@@ -58,13 +58,6 @@ const jsonLd = {
     <meta property="og:locale" content={lang} />
     <meta name="twitter:card" content="summary" />
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <script
-      is:inline
-      async
-      src="https://cloud.umami.is/script.js"
-      data-website-id="21d41578-c1b3-417d-b55a-7bd8c1b4aa9b"
-      data-domains="herbrant.github.io"
-      data-do-not-track="true"></script>
     <slot name="head" />
   </head>
   <body>
